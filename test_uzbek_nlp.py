@@ -12,9 +12,18 @@ class TestUzbekNLP(unittest.TestCase):
         self.assertEqual(to_cyrillic("Shoshilinch"), "Шошилинч")
         self.assertEqual(to_cyrillic("Chiroyli"), "Чиройли")
 
+    def test_to_cyrillic_word_start_e(self):
+        self.assertEqual(to_cyrillic("Ertaga"), "Эртага")
+        self.assertEqual(to_cyrillic("mehmon"), "меҳмон")
+
+    def test_to_cyrillic_tutuq_belgisi(self):
+        self.assertEqual(to_cyrillic("ma'lumot"), "маълумот")
+
+    def test_to_cyrillic_sentence(self):
+        self.assertEqual(to_cyrillic("Yangi yil muborak!"), "Янги йил муборак!")
+
     def test_clean_text(self):
         self.assertEqual(clean_text("  Salom   dunyo!  "), "Salom dunyo!")
 
 if __name__ == "__main__":
     unittest.main()
-  

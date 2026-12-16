@@ -45,4 +45,3 @@ def clean_text(text: str) -> str:
     """Cleans extra spaces and normalizes Uzbek text."""
     text = normalize_apostrophes(text)
     return " ".join(text.split())
-    

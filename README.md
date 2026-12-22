@@ -12,7 +12,7 @@ A lightweight, dependency-free Python library for Uzbek text normalization, apos
 
 ## Installation
 
-Requires Python 3.9 or newer.
+Requires Python 3.10 or newer.
 
 ```bash
 pip install git+https://github.com/jozilovdiyor880-ui/uzbek-nlp-tools.git

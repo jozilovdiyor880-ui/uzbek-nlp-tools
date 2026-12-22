@@ -20,7 +20,7 @@ Repository = "https://github.com/jozilovdiyor880-ui/uzbek-nlp-tools"
 uzbek-nlp = "uzbek_nlp:main"
 
 [tool.setuptools]
-py-modules = ["uzbek_nlp"]
+py-modules = ["uzbek_nlp", "uzbek_loanwords"]
 
 [tool.setuptools.dynamic]
 version = { attr = "uzbek_nlp.__version__" }

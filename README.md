@@ -5,7 +5,7 @@ A lightweight, dependency-free Python library for Uzbek text normalization, apos
 ## Features
 
 - **Apostrophe Normalization:** Standardizes inconsistent Uzbek apostrophes (`o'`, `g'`, `o‘`, `g‘`, and *tutuq belgisi* `’`) without touching quotation marks.
-- **Latin ↔ Cyrillic Transliteration:** Converts in both directions, including digraphs (`sh`, `ch`, `ya`, `yo`, `yu`, `ye`), `e`/`э` and capital letters.
+- **Latin ↔ Cyrillic Transliteration:** Converts in both directions, including digraphs (`sh`, `ch`, `ya`, `yo`, `yu`, `ye`), `e`/`э`, capital letters and common loanwords.
 - **Script Detection:** Tells whether a text is Latin, Cyrillic or mixed.
 - **Command Line Tool:** Converts text and files without writing any code.
 - **Text Cleaning:** Removes redundant whitespace and formats raw Uzbek text for NLP pipelines and LLM preprocessing.
@@ -54,11 +54,12 @@ The commands are `cyrillic`, `latin`, `clean` and `detect`.
 
 ## Limitations
 
-Conversion follows spelling rules and does not use a dictionary. Some loanwords
-lose information in the Latin script, so they cannot be restored exactly:
+Some loanwords lose information in the Latin script (`sirk` is `цирк`, `obyekt`
+is `объект`). Common ones are listed in [uzbek_loanwords.py](uzbek_loanwords.py)
+and are converted correctly, also with suffixes: `aprelda` becomes `апрелда`.
 
-- `ц`: `sirk` becomes `сирк` (not `цирк`), `litsey` becomes `литсей` (not `лицей`)
-- `ь` and `ъ`: `obyekt` becomes `обект` (not `объект`)
+Loanwords missing from that list follow the general rules, so `ц`, `ь` and `ъ`
+may be lost. To add a word, add one line with its Latin and Cyrillic spelling.
 
 ## Running tests
 

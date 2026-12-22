@@ -1,32 +1,27 @@
 # uzbek-nlp-tools
 
-A lightweight, dependency-free Python library for Uzbek text normalization, apostrophe standardization, and Latin-to-Cyrillic script conversion.
+A lightweight, dependency-free Python library for Uzbek text normalization, apostrophe standardization, and conversion between the Latin and Cyrillic scripts.
 
 ## Features
 
-- **Apostrophe Normalization:** Standardizes inconsistent Uzbek apostrophes (`o'`, `g'`, `o‘`, `g‘`, and *tutuq belgisi* `’`).
-- **Latin-to-Cyrillic Transliteration:** Accurately converts Uzbek Latin text into Cyrillic script, including digraphs (`sh`, `ch`, `ng`, `ya`, `yo`, `yu`, `ye`).
+- **Apostrophe Normalization:** Standardizes inconsistent Uzbek apostrophes (`o'`, `g'`, `o‘`, `g‘`, and *tutuq belgisi* `’`) without touching quotation marks.
+- **Latin ↔ Cyrillic Transliteration:** Converts in both directions, including digraphs (`sh`, `ch`, `ya`, `yo`, `yu`, `ye`), `e`/`э` and capital letters.
+- **Script Detection:** Tells whether a text is Latin, Cyrillic or mixed.
+- **Command Line Tool:** Converts text and files without writing any code.
 - **Text Cleaning:** Removes redundant whitespace and formats raw Uzbek text for NLP pipelines and LLM preprocessing.
 
 ## Installation
 
-Clone the repository and import the module directly:
+Requires Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/jozilovdiyor880-ui/uzbek-nlp-tools.git
-cd uzbek-nlp-tools
-```
-
-Then use it in Python:
-
-```python
-from uzbek_nlp import normalize_apostrophes, to_cyrillic, clean_text
+pip install git+https://github.com/jozilovdiyor880-ui/uzbek-nlp-tools.git
 ```
 
 ## Usage
 
 ```python
-from uzbek_nlp import normalize_apostrophes, to_cyrillic, clean_text
+from uzbek_nlp import normalize_apostrophes, to_cyrillic, to_latin, detect_script, clean_text
 
 print(normalize_apostrophes("O'zbekiston g'alaba ma'no"))
 # O‘zbekiston g‘alaba ma’no
@@ -39,7 +34,31 @@ print(to_cyrillic("Ertaga maktabga boraman"))
 
 print(clean_text("  Salom    dunyo!  "))
 # Salom dunyo!
+
+print(to_latin("Ўзбекистон Республикаси"))
+# O‘zbekiston Respublikasi
+
+print(detect_script("Салом"))
+# cyrillic
 ```
+
+### Command line
+
+```bash
+uzbek-nlp cyrillic "O'zbekiston"      # Ўзбекистон
+uzbek-nlp latin "Салом дунё"          # Salom dunyo
+uzbek-nlp latin < kirill.txt > lotin.txt
+```
+
+The commands are `cyrillic`, `latin`, `clean` and `detect`.
+
+## Limitations
+
+Conversion follows spelling rules and does not use a dictionary. Some loanwords
+lose information in the Latin script, so they cannot be restored exactly:
+
+- `ц`: `sirk` becomes `сирк` (not `цирк`), `litsey` becomes `литсей` (not `лицей`)
+- `ь` and `ъ`: `obyekt` becomes `обект` (not `объект`)
 
 ## Running tests
 

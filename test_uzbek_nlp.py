@@ -1,5 +1,16 @@
+import io
 import unittest
-from uzbek_nlp import normalize_apostrophes, to_cyrillic, clean_text
+from contextlib import redirect_stdout
+from unittest.mock import patch
+
+from uzbek_nlp import (
+    clean_text,
+    detect_script,
+    main,
+    normalize_apostrophes,
+    to_cyrillic,
+    to_latin,
+)
 
 class TestUzbekNLP(unittest.TestCase):
     def test_normalize_apostrophes(self):
@@ -24,6 +35,100 @@ class TestUzbekNLP(unittest.TestCase):
 
     def test_clean_text(self):
         self.assertEqual(clean_text("  Salom   dunyo!  "), "Salom dunyo!")
+
+    def check(self, function, cases):
+        for source, expected in cases.items():
+            with self.subTest(source=source):
+                self.assertEqual(function(source), expected)
+
+    def test_normalize_keeps_quotes(self):
+        self.check(normalize_apostrophes, {
+            "'Salom' dedi": "'Salom' dedi",
+            "‘ma'no’": "‘ma’no’",
+            "'katta tog' bor'": "'katta tog‘ bor'",
+            "'Navro'z' va bog'": "'Navro‘z' va bog‘",
+            "5' uzoq": "5' uzoq",
+        })
+
+    def test_normalize_all_apostrophe_variants(self):
+        for mark in "'`´‘’ʻʼ":
+            with self.subTest(mark=mark):
+                self.assertEqual(normalize_apostrophes(f"o{mark}zbek"), "o‘zbek")
+                self.assertEqual(normalize_apostrophes(f"ma{mark}no"), "ma’no")
+
+    def test_normalize_is_idempotent(self):
+        once = normalize_apostrophes("'O'zbek' tog' ma'no jam' bo'ldi")
+        self.assertEqual(normalize_apostrophes(once), once)
+
+    def test_to_cyrillic_edge_cases(self):
+        self.check(to_cyrillic, {
+            "Ngo": "Нго",
+            "poema": "поэма",
+            "aeroport": "аэропорт",
+            "Is'hoq": "Исҳоқ",
+            "yo'l": "йўл",
+            "YO'L": "ЙЎЛ",
+            "SHAHAR": "ШАҲАР",
+            "yetti": "етти",
+            "'Salom' dedi": "'Салом' деди",
+        })
+
+    def test_to_latin(self):
+        self.check(to_latin, {
+            "Ўзбекистон": "O‘zbekiston",
+            "ғалаба": "g‘alaba",
+            "маъно": "ma’no",
+            "ер": "yer",
+            "мен": "men",
+            "Эртага": "Ertaga",
+            "поэма": "poema",
+            "объект": "obyekt",
+            "маъюс": "ma’yus",
+            "бульон": "bulyon",
+            "лицей": "litsey",
+            "цирк": "sirk",
+            "Исҳоқ": "Is’hoq",
+            "Янги йил муборак!": "Yangi yil muborak!",
+        })
+
+    def test_to_latin_case(self):
+        self.check(to_latin, {
+            "Шаҳар": "Shahar", "ШАҲАР": "SHAHAR", "ТОШ": "TOSH", "Я": "Ya",
+        })
+
+    def test_round_trip(self):
+        for text in (
+            "O‘zbekiston Respublikasi mustaqil davlat.",
+            "Men ertaga yangi maktabga boraman, sen-chi?",
+            "Is’hoq ma’lumotni o‘qib, tog‘ yo‘lidan ketdi.",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(to_latin(to_cyrillic(text)), text)
+
+    def test_detect_script(self):
+        self.check(detect_script, {
+            "Salom": "latin", "Салом": "cyrillic", "Salom дунё": "mixed", "123!": "unknown",
+        })
+
+    def test_empty_text(self):
+        for function in (normalize_apostrophes, to_cyrillic, to_latin, clean_text):
+            self.assertEqual(function(""), "")
+
+
+class TestCommandLine(unittest.TestCase):
+    def run_main(self, *argv):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(main(argv), 0)
+        return output.getvalue()
+
+    def test_argument(self):
+        self.assertEqual(self.run_main("latin", "Салом", "дунё"), "Salom dunyo\n")
+
+    def test_stdin(self):
+        with patch("sys.stdin", io.StringIO("Salom\ndunyo\n")):
+            self.assertEqual(self.run_main("cyrillic"), "Салом\nдунё\n")
+
 
 if __name__ == "__main__":
     unittest.main()

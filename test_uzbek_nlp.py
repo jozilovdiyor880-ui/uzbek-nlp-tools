@@ -3,6 +3,7 @@ import unittest
 from contextlib import redirect_stdout
 from unittest.mock import patch
 
+from uzbek_loanwords import SHORT_WORDS, STEMS
 from uzbek_nlp import (
     clean_text,
     detect_script,
@@ -104,6 +105,33 @@ class TestUzbekNLP(unittest.TestCase):
         ):
             with self.subTest(text=text):
                 self.assertEqual(to_latin(to_cyrillic(text)), text)
+
+    def test_loanwords(self):
+        self.check(to_cyrillic, {
+            "sirk": "цирк", "Sirkda": "Циркда", "SIRK": "ЦИРК",
+            "obyektlar": "объектлар", "litseyda": "лицейда",
+            "konstitutsiya": "конституция", "informatsion": "информацион",
+            "AKSIYA": "АКЦИЯ", "medalyon": "медальон",
+        })
+
+    def test_loanword_soft_sign_before_suffix(self):
+        self.check(to_cyrillic, {
+            "aprel": "апрель", "aprelda": "апрелда", "rolini": "ролини",
+            "7-oktabr.": "7-октябрь.", "filmlar": "фильмлар",
+        })
+
+    def test_words_similar_to_loanwords(self):
+        self.check(to_cyrillic, {
+            "sirka": "сирка", "sirkasi": "сиркаси", "rolik": "ролик",
+            "ketsa": "кетса", "aytsin": "айтсин", "pensiya": "пенсия",
+            "leksika": "лексика", "aksioma": "аксиома",
+        })
+
+    def test_loanword_table_round_trip(self):
+        for latin, cyrillic in {**STEMS, **SHORT_WORDS}.items():
+            with self.subTest(latin=latin):
+                self.assertEqual(to_cyrillic(latin), cyrillic)
+                self.assertEqual(to_latin(cyrillic), latin)
 
     def test_detect_script(self):
         self.check(detect_script, {

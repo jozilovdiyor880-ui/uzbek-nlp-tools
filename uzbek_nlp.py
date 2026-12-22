@@ -3,7 +3,9 @@ import argparse
 import re
 import sys
 
-__version__ = "0.2.0"
+from uzbek_loanwords import SHORT_WORDS, STEMS
+
+__version__ = "0.3.0"
 
 # Every character people type for the letters o‘/g‘ and for tutuq belgisi.
 APOSTROPHES = "'`´‘’ʻʼ"
@@ -16,6 +18,7 @@ _TUTUQ = "\ue001"
 _LATIN_PAIRS = {
     "o" + _LETTER_MARK: "ў", "g" + _LETTER_MARK: "ғ",
     "sh": "ш", "ch": "ч", "ya": "я", "yo": "ё", "yu": "ю", "ye": "е",
+    "tsiya": "ция", "tsion": "цион",
 }
 LATIN_TO_CYRILLIC = {
     **_LATIN_PAIRS,
@@ -42,6 +45,26 @@ _LATIN_TOKEN = re.compile(
     + "|".join(sorted(LATIN_TO_CYRILLIC, key=len, reverse=True)),
     re.IGNORECASE,
 )
+
+def _any_of(words):
+    return "|".join(sorted(words, key=len, reverse=True))
+
+
+_LOANWORDS = {**STEMS, **SHORT_WORDS}
+_SUFFIX = (
+    "(?:lar|ning|ni|ga|ka|dagi|dan|da|gacha|kacha|cha|imiz|ingiz|im|ing|i|"
+    "chi|lik|li|siz|dir|mi|dek|day)"
+)
+_LATIN_CHAR = f"[a-z{_LETTER_MARK}{_TUTUQ}]"
+_LOANWORD = re.compile(
+    f"(?<!{_LATIN_CHAR})(?:{_any_of(STEMS)}|"
+    f"(?:{_any_of(SHORT_WORDS)})(?={_SUFFIX}{{0,5}}(?!{_LATIN_CHAR})))",
+    re.IGNORECASE,
+)
+# After these letters the Latin "e" is written "е", not "э".
+_CONSONANT = "[b-df-hj-np-tv-zбвгджзйклмнпрстфхцчшщғқҳ]"
+_LATIN_E = re.compile(f"(?<!{_CONSONANT})e", re.IGNORECASE)
+
 _CYRILLIC_LETTER = re.compile("[" + "".join(CYRILLIC_TO_LATIN) + "]", re.IGNORECASE)
 _LATIN_LETTER = re.compile("[a-z]", re.IGNORECASE)
 
@@ -96,17 +119,24 @@ def normalize_apostrophes(text: str) -> str:
     return _mark_apostrophes(text).replace(_LETTER_MARK, "‘").replace(_TUTUQ, "’")
 
 
+def _convert_loanword(match):
+    latin = match.group()
+    cyrillic = _LOANWORDS[latin.lower()]
+    if cyrillic.endswith("ь") and match.string[match.end():][:1].isalpha():
+        cyrillic = cyrillic[:-1]  # апрель, but апрелда
+    if latin.isupper():
+        return cyrillic.upper()
+    return cyrillic.capitalize() if latin[0].isupper() else cyrillic
+
+
 def to_cyrillic(text: str) -> str:
     """Converts Uzbek Latin text to Cyrillic script."""
     text = _mark_apostrophes(text)
+    text = _LOANWORD.sub(_convert_loanword, text)
     # In Is’hoq the apostrophe only shows that s and h are separate letters.
     text = re.sub(f"(s){_TUTUQ}(h)", "\\1\ue002\\2", text, flags=re.IGNORECASE)
     # E is written Э at the start of a word and after a vowel: ertaga, poema.
-    text = re.sub(
-        "(?<![b-df-hj-np-tv-zB-DF-HJ-NP-TV-Z])([eE])",
-        lambda m: "Э" if m.group() == "E" else "э",
-        text,
-    )
+    text = _LATIN_E.sub(lambda m: "Э" if m.group() == "E" else "э", text)
 
     def convert(match):
         token = match.group()
@@ -134,7 +164,11 @@ def to_latin(text: str) -> str:
             prev not in CYRILLIC_TO_LATIN or prev in _CYRILLIC_VOWELS + "ъь"
         ):
             latin = "ye"  # ер -> yer, объект -> obyekt
-        elif letter == "ц" and prev and prev in _CYRILLIC_VOWELS:
+        elif letter == "ц" and following == "ц":
+            latin = ""  # пицца -> pitsa
+        elif letter == "я" and text[i - 1:i + 3].lower() == "тябр":
+            latin = "a"  # октябрь -> oktabr
+        elif letter == "ц" and prev and prev in _CYRILLIC_VOWELS + "ц":
             latin = "ts"  # лицей -> litsey, but цирк -> sirk
         elif letter == "ь" and following == "о":
             latin = "y"  # бульон -> bulyon

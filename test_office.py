@@ -57,7 +57,7 @@ def package(**files):
 
 def parts(result):
     archive = zipfile.ZipFile(io.BytesIO(base64.b64decode(result["file"])))
-    return {name: archive.read(name).decode() for name in archive.namelist()}
+    return {name: archive.read(name).decode() for name in archive.namelist() if name.endswith(".xml")}
 
 
 def runs(*texts):
@@ -208,6 +208,47 @@ class TestPowerPoint(unittest.TestCase):
         self.assertIn("<c:f>shahar!A1</c:f><c:strCache><c:pt><c:v>Şoş</c:v>", files["ppt/charts/chart1.xml"])
 
 
+# Lines of a real book typed in an old Uzbek font, and what they say.
+OLD_FONT = {
+    "ÆÀ¥ÎÍ ÀÄÀÁÈ¨ÒÈ": "ЖАҲОН АДАБИЁТИ",
+    "Ñòåôàí Öâåéã_____Øàõìàò íîâåëëàñè": "Стефан Цвейг_____Шахмат новелласи",
+    "Íüþ-Éîðêäàí Áóýíîñ-Àéðåñãà é´ë îëà¸òãàí": "Нью-Йоркдан Буэнос-Айресга йўл олаётган",
+    "òèíèìñèç µàðàêàò \u03bcóêì ñóðàð ýäè.": "тинимсиз ҳаракат ҳукм сурар эди.",
+    "³àëïî²èíè ³èéøàéòèðèá êèéãàí": "қалпоғини қийшайтириб кийган",
+    "«÷àìàäîí» ¹ 5": "«чамадон» № 5",
+    "Stefan, Özbek, café": "Stefan, Özbek, café",
+}
+RESTORE_SCRIPT = """
+const { detect } = require("./docs/encoding.js");
+const { all, parts } = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const restore = detect(all);
+process.stdout.write(JSON.stringify(restore && parts.map(restore)));
+"""
+
+
+@unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
+class TestOldFonts(unittest.TestCase):
+    def restore(self, parts):
+        return json.loads(subprocess.run(
+            ["node", "-e", RESTORE_SCRIPT], input=json.dumps({"all": "\n".join(parts), "parts": parts}),
+            capture_output=True, check=True, encoding="utf-8", cwd=Path(__file__).parent,
+        ).stdout)
+
+    def test_restore(self):
+        self.assertEqual(self.restore(list(OLD_FONT)), list(OLD_FONT.values()))
+
+    def test_windows_1251(self):
+        self.assertEqual(self.restore(["¡çáåêèñòîí á¢ëäè"]), ["Ўзбекистон бўлди"])
+
+    def test_normal_text_is_left_alone(self):
+        self.assertIsNone(self.restore(["Özbekiston, façade, naïve, 5 m², ÖÇ", "Ўзбекистон", "O´zbek"]))
+
+    def test_word_document(self):
+        result = run(docx(runs("Øàõ", "ìàò é´ë")))
+        self.assertTrue(result["restored"])
+        self.assertIn("<w:t>Şax</w:t></w:r><w:r><w:t>mat yöl</w:t>", parts(result)["word/document.xml"])
+
+
 PDF_SCRIPT = """
 const { toLines, toParagraphs } = require("./docs/pdf.js");
 const { createDocx } = require("./docs/office.js");
@@ -227,7 +268,7 @@ class TestPdf(unittest.TestCase):
             ["Toshkent ", 65, 760, 100], ["mak-", 450, 760, 100], ["шаҳридаги", 170, 760, 278],
             ["tab va o‘quv", 50, 748, 500], ["markazi.", 50, 736, 60],
             ["1. Birinchi", 50, 724, 500], ["2. Ikkinchi", 50, 712, 80],
-            ["Ism", 50, 690, 20], ["Yosh <5", 200, 690, 40],
+            ["katta keма-", 50, 700, 500, 14], ["да", 50, 680, 20], ["Ism", 50, 640, 20], ["Yosh <5", 200, 640, 40],
         ]
         output = subprocess.run(
             ["node", "-e", PDF_SCRIPT], input=json.dumps(items), capture_output=True,
@@ -236,9 +277,9 @@ class TestPdf(unittest.TestCase):
         result = json.loads(output)
         self.assertEqual([item["text"] for item in result["page"]], [
             "Hisobot", "Toshkent шаҳридаги maktab va o‘quv markazi.",
-            "1. Birinchi", "2. Ikkinchi", "Ism\tYosh <5",
+            "1. Birinchi", "2. Ikkinchi", "katta keмада", "Ism\tYosh <5",
         ])
-        self.assertEqual([item["center"] for item in result["page"]], [True] + [False] * 4)
+        self.assertEqual([item["center"] for item in result["page"]], [True] + [False] * 5)
         document = parts(result)["word/document.xml"]
         ElementTree.fromstring(document)
         self.assertIn("Yosh &lt;5", document)

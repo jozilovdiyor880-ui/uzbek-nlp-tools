@@ -2,6 +2,8 @@
 // leaves everything else as it is. Such a file is a ZIP archive of XML files; only
 // the text inside the XML is replaced.
 const UzbekOffice = (() => {
+  const { detect } = typeof require === "function" ? require("./encoding.js") : UzbekEncoding;
+
   const MAX_PART = 100e6; // refuse absurdly large parts instead of freezing the browser
   const MIME = "application/vnd.openxmlformats-officedocument.";
   const KINDS = {
@@ -354,9 +356,10 @@ const UzbekOffice = (() => {
 
   const toXml = (bytes) => new TextDecoder("utf-8", { ignoreBOM: true }).decode(bytes);
 
-  // Takes the bytes of a file and returns { blob, kind, count, pivot }: the converted
+  // Takes the bytes of a file and returns { blob, kind, count, pivot, restored }: the converted
   // file, its kind (docx, xlsx or pptx), the number of paragraphs or cells with text,
-  // and whether it has a pivot table, whose own copy of the data is not converted.
+  // whether it has a pivot table, whose own copy of the data is not converted, and
+  // whether its text was in an old non-Unicode font.
   async function convertFile(buffer, convert) {
     let entries;
     try {
@@ -367,6 +370,17 @@ const UzbekOffice = (() => {
     const has = (path) => entries.some((entry) => entry.path === path);
     const kind = Object.keys(KINDS).find((key) => has(KINDS[key].main));
     if (!kind) throw new OfficeError("not-office");
+
+    let text = "";
+    for (const entry of entries)
+      if (KINDS[kind].parts.test(entry.path)) {
+        // Line breaks between paragraphs and cells, nothing between pieces of a word.
+        const xml = toXml(await unpack(entry));
+        text += decode(xml.replace(/<\/(?:\w+:)?(?:p|si|is|text|v|f)>/g, "\n").replace(/<[^>]*>/g, ""));
+      }
+    const restore = detect(text);
+    const original = convert;
+    if (restore) convert = (part) => original(restore(part));
 
     const columns = new Set();
     for (const entry of entries) {
@@ -382,7 +396,7 @@ const UzbekOffice = (() => {
       if (/^(?:word|ppt)\/embeddings\/[^/]+\.xlsx$/.test(entry.path)) {
         // The data behind a chart. If it cannot be converted, it stays as it is.
         try {
-          const { blob } = await convertFile(await unpack(entry), convert);
+          const { blob } = await convertFile(await unpack(entry), original);
           await pack(entry, new Uint8Array(await blob.arrayBuffer()));
         } catch (error) {
           if (!(error instanceof OfficeError)) throw error;
@@ -400,7 +414,7 @@ const UzbekOffice = (() => {
     }
     if (!count) throw new OfficeError("no-text");
     const pivot = entries.some((entry) => entry.path.startsWith("xl/pivotTables/"));
-    return { blob: writeZip(entries, KINDS[kind].mime), kind, count, pivot };
+    return { blob: writeZip(entries, KINDS[kind].mime), kind, count, pivot, restored: Boolean(restore) };
   }
 
   // Makes a new Word document. pages: lists of { text, size, center } paragraphs.

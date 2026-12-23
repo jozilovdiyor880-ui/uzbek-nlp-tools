@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<title>O‘zbek alifbosi o‘girgichi</title>
+<title>Özbekça tarjimon</title>
 <meta name="claude:search" content="Uzbek Latin to Cyrillic converter in both directions, including the new Latin alphabet with ö, ğ, ş and ç. Type or paste text, or open a .txt file, and the converted text appears at once, ready to copy. Word, Excel and PowerPoint files (.docx, .xlsx, .pptx) are converted with their formatting kept and saved as a new file; text from a PDF is saved as a Word file. Crimson page with a drawn Uzbek adras cloth, tabs for text and files, and a guide to the new letters. Also called an Uzbek transliterator or alphabet converter.">
 <meta name="description" content="O‘zbekcha matnni yangi alifboga, kirillga va amaldagi lotinga bir zumda o‘giring.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -25,7 +25,7 @@ header .in{position:relative}
 nav{display:flex;flex-wrap:wrap;gap:4px 24px;padding-block:14px}
 nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
 nav a:hover{text-decoration:underline;text-underline-offset:4px}
-header h1{max-width:52%;margin:clamp(12px,3vw,36px) 0 12px;font-size:clamp(28px,4.1vw,50px)}
+header h1{max-width:52%;margin:clamp(12px,3vw,36px) 0 12px;font-size:clamp(31px,5vw,62px)}
 header p{max-width:46%;margin:0 0 28px;font-size:18px}
 
 #tool{position:relative;margin-top:-76px}
@@ -56,12 +56,35 @@ button:disabled{opacity:.45;cursor:default}
 button:focus-visible,.file:focus-within,fieldset label:has(:focus-visible),a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 nav a:focus-visible{outline-color:#fff}
 
-#office{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:min(52vh,410px);margin:20px;padding:28px 20px;border:2px dashed var(--line);border-radius:14px;text-align:center}
-.over #office{border-color:var(--teal);background:var(--tint)}
-.kinds{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.kinds span{display:grid;place-items:end center;width:66px;height:80px;padding-bottom:10px;border-radius:8px 24px 8px 8px;color:#fff;font-weight:800;font-size:15px;background:var(--c)}
-#office p{max-width:56ch;margin:0;overflow-wrap:anywhere}
-#office .row{justify-content:center}
+#office{display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:min(56vh,440px);padding:20px}
+#drop{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px 20px;border:2px dashed var(--teal);border-radius:14px;background:var(--tint);text-align:center;cursor:pointer;transition:background .15s}
+#drop:hover,.over #drop{background:light-dark(#d9eeee,#123335)}
+.over #drop{border-style:solid}
+#drop:focus-within:has(:focus-visible){outline:3px solid var(--teal);outline-offset:3px}
+#drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#drop .big{font-size:clamp(20px,2.6vw,28px);line-height:1.25}
+#drop .main{display:inline-flex;align-items:center;min-height:54px;margin:8px 0 4px;padding:0 30px;border-radius:12px;font-weight:600;font-size:18px}
+#drop small{max-width:46ch;font-size:15px;color:var(--soft)}
+.kinds{display:flex;justify-content:center;margin-bottom:10px}
+.kind{display:grid;place-items:end center;flex:none;width:62px;height:76px;padding-bottom:9px;border-radius:8px 22px 8px 8px;color:#fff;font-weight:800;font-size:15px;background:var(--c)}
+.kinds .kind{margin-inline:1px;box-shadow:0 0 0 3px var(--tint);transition:transform .2s}
+.kinds .kind:nth-child(1){transform:rotate(-9deg) translateY(5px)}.kinds .kind:nth-child(2){transform:rotate(-3deg)}.kinds .kind:nth-child(3){transform:rotate(3deg)}.kinds .kind:nth-child(4){transform:rotate(9deg) translateY(5px)}
+#drop:hover .kind,.over .kind{transform:translateY(-6px)}
+.touch{display:none}
+@media(hover:none){.touch{display:inline}.mouse{display:none}}
+#picked{display:grid;gap:20px;width:100%;max-width:620px;margin-inline:auto}
+.doc{display:flex;align-items:center;gap:16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--tint)}
+.doc div{flex:1}
+.doc b{display:block;overflow-wrap:anywhere;font-size:18px;line-height:1.3}
+.doc small{font-size:15px;color:var(--soft)}
+.wide{width:100%;min-height:56px;border-radius:12px;font-size:18px}
+#bar{height:6px;border-radius:3px;overflow:hidden;background:var(--line)}
+#bar::before{content:"";display:block;width:35%;height:100%;border-radius:3px;background:var(--teal);animation:run 1.1s ease-in-out infinite alternate}
+@keyframes run{to{transform:translateX(186%)}}
+#office-status{margin:0;max-width:620px;align-self:center;text-align:center;overflow-wrap:anywhere}
+#office-status:empty{display:none}
+#office-status.good{padding:12px 16px;border-radius:12px;background:light-dark(#dff1ee,#123335)}
+#office-status.bad{padding:12px 16px;border-radius:12px;background:light-dark(#fbdfe4,#4d1626)}
 .note{margin:14px 0 0;color:var(--soft);font-size:16px}
 
 .sec{padding-block:clamp(44px,6vw,80px)}
@@ -91,10 +114,10 @@ header h1,header p{max-width:none}header p{margin-bottom:84px;font-size:17px}
 .top{padding:12px}[role=tablist]{width:100%}[role=tab]{flex:1}
 fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}fieldset label{justify-content:center;padding:0 6px;text-align:center;line-height:1.2}
 .panels,dl{grid-template-columns:minmax(0,1fr)}.side{padding:14px 16px}
-textarea{min-height:22vh;font-size:18px}#office{margin:12px;padding:22px 12px}
+textarea{min-height:22vh;font-size:18px}#office{min-height:0;padding:12px}#drop{padding:22px 14px}.doc{gap:12px;padding:12px}
 .letters{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kinds .kind,#drop{transition:none}#bar::before{width:100%;animation:none}}
 </style>
 </head>
 <body>
@@ -102,7 +125,7 @@ textarea{min-height:22vh;font-size:18px}#office{margin:12px;padding:22px 12px}
 <canvas id="cloth" aria-hidden="true"></canvas>
 <div class="in">
 <nav aria-label="Sahifa bo‘limlari"><a href="#harflar">Yangi harflar</a><a href="#fayllar">Fayllar</a><a href="#savollar">Savollar</a></nav>
-<h1>O‘zbek alifbosi o‘girgichi</h1>
+<h1>Özbekça tarjimon</h1>
 <p>Matn va hujjatlarni yangi alifboga, kirillga yoki amaldagi lotinga o‘giring. Bepul, ro‘yxatdan o‘tish shart emas.</p>
 </div>
 </header>
@@ -126,7 +149,7 @@ textarea{min-height:22vh;font-size:18px}#office{margin:12px;padding:22px 12px}
 <div class="side">
 <label for="source" id="source-label">Matningiz</label>
 <textarea id="source" spellcheck="false" placeholder="Matnni shu yerga yozing yoki joylang"></textarea>
-<div class="row"><button id="clear" type="button">Tozalash</button><label class="file">Fayl ochish<input type="file" id="file" accept=".txt,.md,.csv,text/plain"></label><small id="count"></small></div>
+<div class="row"><button id="clear" type="button">Tozalash</button><label class="file">Fayl ochish<input type="file" id="file"></label><small id="count"></small></div>
 </div>
 <div class="side">
 <label for="result" id="result-label">Natija</label>
@@ -136,9 +159,19 @@ textarea{min-height:22vh;font-size:18px}#office{margin:12px;padding:22px 12px}
 </div>
 <div id="files" role="tabpanel" aria-labelledby="tab-files" hidden>
 <div id="office">
-<div class="kinds" aria-hidden="true"><span style="--c:#1f5fa8">docx</span><span style="--c:#12734a">xlsx</span><span style="--c:#b8480f">pptx</span><span style="--c:#a3122f">pdf</span></div>
-<p id="office-status" role="status">Word, Excel, PowerPoint yoki PDF faylni shu yerga tashlang yoki tanlang. Eng ko‘pi 50 MB.</p>
-<div class="row"><label class="file">Hujjat tanlash<input type="file" id="office-file" accept=".docx,.xlsx,.pptx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation"></label><button id="office-save" class="main" type="button" disabled>O‘girib yuklab olish</button></div>
+<label id="drop">
+<span class="kinds" aria-hidden="true"><span class="kind" style="--c:#1f5fa8">docx</span><span class="kind" style="--c:#12734a">xlsx</span><span class="kind" style="--c:#b8480f">pptx</span><span class="kind" style="--c:#a3122f">pdf</span></span>
+<span class="big"><span class="mouse">Faylni shu yerga tashlang</span><span class="touch">Faylingizni tanlang</span></span>
+<span class="main">Fayl tanlash</span>
+<small>Word, Excel, PowerPoint, PDF yoki oddiy matn. Eng ko‘pi 50 MB.</small>
+<input type="file" id="office-file" aria-label="Fayl tanlash">
+</label>
+<div id="picked" hidden>
+<div class="doc"><span class="kind" id="doc-kind" aria-hidden="true"></span><div><b id="doc-name"></b><small id="doc-size"></small></div><button id="doc-remove" type="button">Almashtirish</button></div>
+<div id="bar" hidden></div>
+<button id="office-save" class="main wide" type="button"></button>
+</div>
+<p id="office-status" role="status"></p>
 </div>
 </div>
 </div>
@@ -233,6 +266,7 @@ textarea{min-height:22vh;font-size:18px}#office{margin:12px;padding:22px 12px}
     $("result-label").textContent = NAMES[mode()];
     $("count").textContent = `${(text.match(/\S+/g) || []).length} so‘z, ${text.length} belgi`;
     status.textContent = "";
+    showFile();
     try { localStorage.setItem(KEY, JSON.stringify({ text, mode: mode(), tab: tab() })); } catch {}
   };
 
@@ -261,39 +295,83 @@ textarea{min-height:22vh;font-size:18px}#office{margin:12px;padding:22px 12px}
       status.textContent = "Matn belgilandi, endi nusxalang";
     }
   });
-  $("file").addEventListener("change", async (event) => {
-    const file = event.target.files[0];
-    event.target.value = "";
-    if (!file) return;
-    if (/\.(?:(?:doc|xls|ppt)x?|pdf)$/i.test(file.name)) { chooseOffice(file); return; }
-    if (file.size > 2e6) { status.textContent = "Fayl 2 MB dan katta"; return; }
-    source.value = await file.text();
-    update();
-  });
 
-  // Word, Excel and PowerPoint files
+  // Files. The Hujjat tab shows the drop area or the chosen file, which is
+  // ready, busy (being converted) or done (saved, can be saved again).
+  const ACCEPT = ".docx,.xlsx,.pptx,.pdf,.txt,.md,.csv,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation";
   const tool = $("tool"), officeStatus = $("office-status"), save = $("office-save");
   const ENDINGS = { new: "yangi-alifbo", cyrillic: "kirill", latin: "lotin", marks: "tuzatilgan" };
+  const ACTIONS = { new: "Yangi alifboga o‘girish", cyrillic: "Kirillga o‘girish", latin: "Amaldagi lotinga o‘girish", marks: "Apostroflarni tuzatish" };
+  const COLORS = { docx: "#1f5fa8", xlsx: "#12734a", pptx: "#b8480f", pdf: "#a3122f" };
   const ERRORS = {
-    "not-office": "Bu .docx, .xlsx, .pptx yoki .pdf fayl emas yoki parol bilan himoyalangan. Eski .doc, .xls va .ppt fayllarni avval yangi formatda saqlang.",
+    old: "Bu eski formatdagi fayl. Uni Word, Excel yoki PowerPoint’da .docx, .xlsx yoki .pptx qilib saqlab, qayta tanlang.",
+    big: "Fayl juda katta. Eng ko‘pi 50 MB, oddiy matn uchun 2 MB.",
+    "not-office": "Bu fayl turi ochilmaydi yoki parol bilan himoyalangan. .docx, .xlsx, .pptx yoki .pdf faylni tanlang.",
     damaged: "Faylni o‘qib bo‘lmadi, u buzilgan bo‘lishi mumkin.",
     "no-text": "Hujjatda matn topilmadi. Rasm yoki skanerlangan sahifadagi yozuv o‘girilmaydi.",
     "pdf-locked": "PDF parol bilan himoyalangan. Avval parolini olib tashlang.",
     "same-columns": "Jadvalning ikki ustuni o‘girilgach bir xil nomli bo‘lib qoladi. Birining nomini o‘zgartirib, qayta urining.",
   };
-  let officeFile = null;
+  let officeFile = null, output = null, busy = false;
 
+  const say = (text, look = "") => { officeStatus.textContent = text; officeStatus.className = look; };
+  const showFile = () => {
+    $("drop").hidden = Boolean(officeFile);
+    $("picked").hidden = !officeFile;
+    $("bar").hidden = !busy;
+    save.disabled = busy;
+    $("doc-remove").disabled = busy;
+    save.textContent = busy ? "O‘girilmoqda…" : output ? "Yana yuklab olish" : ACTIONS[mode()];
+  };
+  const download = () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(output.blob);
+    link.download = output.name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  };
   const chooseOffice = (file) => {
-    const tooBig = file.size > 50e6;
-    officeFile = tooBig ? null : file;
-    save.disabled = tooBig;
-    officeStatus.textContent = tooBig ? "Fayl 50 MB dan katta" : `${file.name} tanlandi. Yuqorida alifboni tanlang va yuklab oling.`;
+    const ending = file.name.match(/\.(\w+)$/)?.[1].toLowerCase();
+    const error = /^(?:doc|xls|ppt)$/.test(ending) ? "old" : file.size > 50e6 ? "big" : ending && !COLORS[ending] ? "not-office" : "";
+    officeFile = error ? null : file;
+    output = null;
+    $("doc-kind").textContent = ending || "";
+    $("doc-kind").style.setProperty("--c", COLORS[ending] || "#5a4a56");
+    $("doc-name").textContent = file.name;
+    $("doc-size").textContent = file.size < 1e6 ? `${Math.ceil(file.size / 1e3)} KB` : `${(file.size / 1e6).toFixed(1).replace(".", ",")} MB`;
+    say(ERRORS[error] || "", error && "bad");
     openTab("files");
     update();
+    if (officeFile) save.focus({ preventScroll: true });
   };
-  $("office-file").addEventListener("change", (event) => {
-    if (event.target.files[0]) chooseOffice(event.target.files[0]);
-    event.target.value = "";
+  // Plain text goes to the Matn tab, everything else is a document.
+  const openFile = async (file) => {
+    if (!file || busy) return;
+    if (!/\.(?:txt|md|csv)$/i.test(file.name)) return chooseOffice(file);
+    if (file.size > 2e6) {
+      officeFile = output = null;
+      openTab("files");
+      say(ERRORS.big, "bad");
+      return showFile();
+    }
+    source.value = await file.text();
+    openTab("text");
+    update();
+  };
+  for (const id of ["file", "office-file"]) {
+    $(id).accept = ACCEPT;
+    $(id).addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      event.target.value = "";
+      openFile(file);
+    });
+  }
+  $("doc-remove").addEventListener("click", () => $("office-file").click());
+  document.querySelector("fieldset").addEventListener("change", () => {
+    if (busy || !officeFile) return;
+    output = null;
+    say("");
+    showFile();
   });
   // A file can be dropped anywhere on the page.
   document.addEventListener("dragover", (event) => {
@@ -307,30 +385,35 @@ textarea{min-height:22vh;font-size:18px}#office{margin:12px;padding:22px 12px}
     tool.classList.remove("over");
     if (!event.dataTransfer.files[0]) return;
     event.preventDefault();
-    chooseOffice(event.dataTransfer.files[0]);
+    openFile(event.dataTransfer.files[0]);
   });
   save.addEventListener("click", async () => {
+    if (output) return download();
     const file = officeFile, to = mode();
-    save.disabled = true;
-    officeStatus.textContent = "O‘girilmoqda…";
+    busy = true;
+    say("");
+    showFile();
     try {
       const buffer = await file.arrayBuffer();
       const isPdf = new TextDecoder("latin1").decode(buffer.slice(0, 1024)).includes("%PDF-");
       const { blob, kind, count, pivot, restored } = await (isPdf ? UzbekPdf.convertPdf : UzbekOffice.convertFile)(buffer, convert[to]);
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = `${file.name.replace(/\.\w+$/, "")}-${ENDINGS[to]}.${kind}`;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-      officeStatus.textContent = `Tayyor: ${link.download} (${count} ta ${kind === "xlsx" ? "matnli katak" : "paragraf"}, ${NAMES[to]}).` +
-        (restored ? " Eski shriftdagi matn oddiy kirillga tiklandi." : "") +
-        (pivot ? " Faylda pivot jadval bor, uning maydonlarini qayta tekshiring." : "") +
-        (isPdf ? " PDF matni Word faylga ko‘chirildi, joylashuvini tekshirib chiqing." : "");
+      const name = `${file.name.replace(/\.\w+$/, "")}-${ENDINGS[to]}.${kind}`;
+      if (to === mode()) output = { blob, name };
+      busy = false;
+      if (output) {
+        download();
+        say(`Tayyor: ${name} (${count} ta ${kind === "xlsx" ? "matnli katak" : "paragraf"}, ${NAMES[to]}).` +
+          (restored ? " Eski shriftdagi matn oddiy kirillga tiklandi." : "") +
+          (pivot ? " Faylda pivot jadval bor, uning maydonlarini qayta tekshiring." : "") +
+          (isPdf ? " PDF matni Word faylga ko‘chirildi, joylashuvini tekshirib chiqing." : ""), "good");
+      }
     } catch (error) {
-      officeStatus.textContent = ERRORS[error.message] || "Faylni o‘girib bo‘lmadi. Brauzeringizni yangilab ko‘ring.";
+      say(ERRORS[error.message] || "Faylni o‘girib bo‘lmadi. Brauzeringizni yangilab ko‘ring.", "bad");
     }
-    save.disabled = false;
+    busy = false;
+    showFile();
   });
+  showFile();
   update();
 
   // Adras: every thread is dyed before weaving, so the edges of the pattern are

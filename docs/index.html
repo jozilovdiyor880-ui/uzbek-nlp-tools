@@ -38,8 +38,9 @@
 <div role="tablist" aria-label="Nimani o‘girasiz">
 <button type="button" role="tab" id="tab-text" aria-controls="text" aria-selected="true">Matn</button>
 <button type="button" role="tab" id="tab-files" aria-controls="files" aria-selected="false" tabindex="-1">Hujjat</button>
+<button type="button" role="tab" id="tab-translate" aria-controls="translate" aria-selected="false" tabindex="-1">Tarjima</button>
 </div>
-<fieldset>
+<fieldset id="modes">
 <legend>Qaysi alifboga o‘girilsin</legend>
 <label><input type="radio" name="mode" id="mode-new" value="new" checked>Yangi alifbo</label>
 <label><input type="radio" name="mode" id="mode-cyrillic" value="cyrillic">Кирилл</label>
@@ -76,8 +77,21 @@
 <p id="office-status" role="status"></p>
 </div>
 </div>
+<div id="translate" role="tabpanel" aria-labelledby="tab-translate" hidden>
+<div class="langs">
+<label>Qaysi tildan<select id="from"><option value="uz" selected>O‘zbekcha</option><option value="ru">Ruscha</option><option value="en">Inglizcha</option><option value="ko">Koreyscha</option><option value="tr">Turkcha</option><option value="es">Ispancha</option><option value="fr">Fransuzcha</option><option value="it">Italyancha</option><option value="hi">Hindcha</option><option value="zh-CN">Xitoycha</option></select></label>
+<button id="turn" type="button" aria-label="Tillarni almashtirish">⇄</button>
+<label>Qaysi tilga<select id="to"><option value="uz">O‘zbekcha</option><option value="ru">Ruscha</option><option value="en" selected>Inglizcha</option><option value="ko">Koreyscha</option><option value="tr">Turkcha</option><option value="es">Ispancha</option><option value="fr">Fransuzcha</option><option value="it">Italyancha</option><option value="hi">Hindcha</option><option value="zh-CN">Xitoycha</option></select></label>
 </div>
-<p class="note">Matn va hujjatlar brauzeringizning o‘zida o‘giriladi va hech qayerga yuborilmaydi.</p>
+<div class="side">
+<label for="words">Tarjima qilinadigan matn</label>
+<textarea id="words" spellcheck="false" placeholder="Matnni shu yerga yozing yoki joylang"></textarea>
+<a id="google" class="go" target="_blank" rel="noopener">Google Tarjimonda ochish</a>
+<p class="note" id="google-note" role="status"></p>
+</div>
+</div>
+</div>
+<p class="note" id="private">Matn va hujjatlar brauzeringizning o‘zida o‘giriladi va hech qayerga yuborilmaydi.</p>
 </div>
 
 <section class="sec in" id="harflar">
@@ -106,6 +120,7 @@
 <h2>Savollar</h2>
 <details><summary>Kitobim o‘rniga «Øàõìàò» kabi belgilar chiqyapti</summary><p>Bunday matn eski o‘zbek shriftlarida terilgan. Sayt uni taniydi, avval oddiy kirillga tiklaydi, keyin o‘giradi. Boshqa eski shriftlarda ayrim harflar xato chiqishi mumkin. <a href="eski-shrift/">Batafsil qo‘llanma</a></p></details>
 <details><summary>Natijani tekshirish kerakmi?</summary><p>Ha, muhim hujjatni o‘qib chiqing. Ro‘yxatda yo‘q o‘zlashma so‘zlarda ц, ь va ъ tushib qolishi mumkin, ruscha va inglizcha so‘zlar ham o‘giriladi.</p></details>
+<details><summary>Boshqa tilga tarjima qilsa bo‘ladimi?</summary><p>Ha. <b>Tarjima</b> bo‘limida matnni yozib, tilni tanlang. Tarjimani Google Tarjimon bajaradi va u yangi oynada ochiladi. Yangi alifbo, kirill yoki eski shriftdagi o‘zbekcha matn unga amaldagi lotinda uzatiladi.</p></details>
 <details><summary>Is’hoq so‘zida tutuq belgisi nega qoldi?</summary><p>Qonun faqat harflarni belgilagan, yangi alifboning batafsil imlo qoidalari hali e’lon qilinmagan. Qoidalar chiqqach, sayt ham moslanadi.</p></details>
 <details><summary>Qaysi fayllar ochilmaydi?</summary><p>Eski .doc, .xls va .ppt hamda parol bilan himoyalangan fayllar. Eskisini avval .docx, .xlsx yoki .pptx qilib saqlang. Skanerlangan sahifadan matn olinmaydi.</p></details>
 </section>
@@ -142,25 +157,64 @@
   };
 
   // Text and Hujjat tabs
-  const tabs = { text: $("tab-text"), files: $("tab-files") };
-  const tab = () => (tabs.files.ariaSelected === "true" ? "files" : "text");
+  const tabs = { text: $("tab-text"), files: $("tab-files"), translate: $("tab-translate") };
+  const tab = () => Object.keys(tabs).find((key) => tabs[key].ariaSelected === "true");
   const openTab = (name) => {
     for (const key in tabs) {
       tabs[key].ariaSelected = String(key === name);
       tabs[key].tabIndex = key === name ? 0 : -1;
       $(key).hidden = key !== name;
     }
+    $("modes").hidden = $("private").hidden = name === "translate";
   };
-  for (const key in tabs) {
-    const other = key === "text" ? "files" : "text";
+  Object.keys(tabs).forEach((key, i, keys) => {
     tabs[key].addEventListener("click", () => { openTab(key); update(); });
     tabs[key].addEventListener("keydown", (event) => {
-      if (!/^Arrow(?:Left|Right)$/.test(event.key)) return;
-      openTab(other);
+      const step = { ArrowLeft: keys.length - 1, ArrowRight: 1 }[event.key];
+      if (!step) return;
+      const next = keys[(i + step) % keys.length];
+      openTab(next);
       update();
-      tabs[other].focus();
+      tabs[next].focus();
     });
-  }
+  });
+
+  // Tarjima: Google Translate opens with the text filled in. Uzbek is sent in the
+  // Latin alphabet in use, whatever alphabet or old font it was typed in.
+  const from = $("from"), to = $("to"), words = $("words"), google = $("google");
+  const translation = () => {
+    const restore = from.value === "uz" && UzbekEncoding.detect(words.value);
+    const text = restore ? restore(words.value) : words.value;
+    return (from.value === "uz" ? UzbekOffice.convertText(text, UzbekNLP.toLatin) : text).trim();
+  };
+  // A longer address may be refused, so long text is copied for pasting instead.
+  const fits = (text) => encodeURIComponent(text).length <= 6000;
+  const showTranslation = () => {
+    const text = translation();
+    const query = new URLSearchParams({ sl: from.value, tl: to.value, op: "translate" });
+    if (fits(text)) query.set("text", text);
+    google.href = "https://translate.google.com/?" + query;
+    $("google-note").textContent = fits(text)
+      ? "Tugmani bossangiz, matn Google’ga yuboriladi. Maxfiy matnni yubormang."
+      : "Matn uzun. Tugmani bossangiz, undan nusxa olinadi, ochilgan sahifaga joylang. Google bir martada 5000 belgigacha oladi.";
+  };
+  let lastFrom = from.value, lastTo = to.value;
+  const choose = () => {
+    if (from.value === to.value) { from.value = lastTo; to.value = lastFrom; }
+    lastFrom = from.value;
+    lastTo = to.value;
+    showTranslation();
+  };
+  from.addEventListener("change", choose);
+  to.addEventListener("change", choose);
+  words.addEventListener("input", showTranslation);
+  $("turn").addEventListener("click", () => { from.value = to.value; choose(); });
+  google.addEventListener("click", () => {
+    const text = translation();
+    if (!fits(text)) navigator.clipboard?.writeText(text).catch(() => {
+      $("google-note").textContent = "Nusxa olib bo‘lmadi. Matnni qo‘lda nusxalab, ochilgan sahifaga joylang.";
+    });
+  });
 
   const update = () => {
     const text = source.value;
@@ -179,7 +233,9 @@
   source.value = typeof saved?.text === "string" ? saved.text : SAMPLE;
   const savedMode = saved && $("mode-" + saved.mode);
   if (savedMode) savedMode.checked = true;
-  if (saved?.tab === "files") openTab("files");
+  if (Object.hasOwn(tabs, saved?.tab)) openTab(saved.tab);
+  words.value = source.value;
+  showTranslation();
   // Guides link here with ?to=cyrillic&tab=files.
   const asked = new URLSearchParams(location.search);
   const askedMode = NAMES[asked.get("to")] && $("mode-" + asked.get("to"));

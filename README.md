@@ -70,7 +70,7 @@ The commands are `cyrillic`, `latin`, `new-latin`, `clean` and `detect`.
 
 ## Web page
 
-The [online converter](https://jozilovdiyor880-ui.github.io/uzbek-nlp-tools/)
+The online converter, [Özbekça tarjimon](https://jozilovdiyor880-ui.github.io/uzbek-nlp-tools/),
 runs entirely in the browser, so the text is not sent anywhere. It also
 converts Word, Excel and PowerPoint files (`.docx`, `.xlsx`, `.pptx`) and keeps their formatting. Text from a PDF
 is saved as a Word file; [pdf.js](https://mozilla.github.io/pdf.js/) reads the PDF. Its source is in the

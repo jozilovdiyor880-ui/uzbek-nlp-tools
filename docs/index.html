@@ -2,81 +2,218 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<title>O‘zbek alifbosi o‘girgichi</title>
-<meta name="claude:search" content="Uzbek Latin to Cyrillic converter in both directions, including the new Latin alphabet with ö, ğ, ş and ç. Type or paste text, or open a .txt file, and the converted text appears at once, ready to copy. Word, Excel and PowerPoint files (.docx, .xlsx, .pptx) are converted with their formatting kept and saved as a new file; text from a PDF is saved as a Word file. Turquoise page with two large text panels. Also called an Uzbek transliterator or alphabet converter.">
+<title>Özbekça tarjimon</title>
+<meta name="claude:search" content="Uzbek Latin to Cyrillic converter in both directions, including the new Latin alphabet with ö, ğ, ş and ç. Type or paste text, or open a .txt file, and the converted text appears at once, ready to copy. Word, Excel and PowerPoint files (.docx, .xlsx, .pptx) are converted with their formatting kept and saved as a new file; text from a PDF is saved as a Word file. Crimson page with a drawn Uzbek adras cloth, tabs for text and files, and a guide to the new letters. Also called an Uzbek transliterator or alphabet converter.">
 <meta name="description" content="O‘zbekcha matnni yangi alifboga, kirillga va amaldagi lotinga bir zumda o‘giring.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&family=Unbounded:wght@600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#0b8a94,#05363c);--panel:light-dark(#fff,#0b2226);--ink:light-dark(#0c2427,#e6f4f4);--soft:light-dark(#4a6366,#9dbcbe);--line:light-dark(#c9dcdd,#24474c);--red:light-dark(#b3123f,#ff7d9c);--on:light-dark(#fff,#2b0410)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161014);--panel:light-dark(#fff,#221820);--ink:light-dark(#1d1420,#f6ecf0);--soft:light-dark(#665965,#bba9b4);--line:light-dark(#dfd5db,#43333e);--band:light-dark(#b5123b,#6d0c27);--act:light-dark(#b5123b,#ff8aa3);--on:light-dark(#fff,#2b0410);--teal:light-dark(#0b6f73,#5cc6c9);--sun:#f6bd2c;--tint:light-dark(#fdeef1,#2f1c26)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:var(--bg);color:#fff;font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
-main,footer{max-width:1240px;margin:auto;padding:clamp(20px,4vw,44px) max(4vw,16px)}
-main{padding-bottom:12px}footer{padding-top:12px}
-h1{margin:0 0 20px;font-size:clamp(32px,6vw,48px);font-weight:800;line-height:1.05}
-fieldset{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;border:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Onest",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Unbounded,"Onest",system-ui,sans-serif;font-weight:600;line-height:1.1}
+h2{margin:0 0 20px;font-size:clamp(24px,3.6vw,36px)}
+a{color:inherit}
+.in{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+[hidden]{display:none!important}
+
+header{position:relative;background:var(--band);color:#fff;padding-bottom:104px;overflow:hidden}
+header canvas{position:absolute;inset:0 0 0 auto;width:44%;height:100%}
+header .in{position:relative}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;padding-block:14px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+header h1{max-width:52%;margin:clamp(12px,3vw,36px) 0 12px;font-size:clamp(31px,5vw,62px)}
+header p{max-width:46%;margin:0 0 28px;font-size:18px}
+
+#tool{position:relative;margin-top:-76px}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 18px 40px -22px #1d142080;overflow:hidden}
+.top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line)}
+[role=tablist]{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--tint)}
+[role=tab]{border:0;border-radius:9px}
+[role=tab][aria-selected=true]{background:var(--act);color:var(--on)}
+fieldset{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0}
 legend{position:absolute;clip-path:inset(50%)}
-fieldset label{position:relative;display:flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid #fff;border-radius:8px;font-weight:600;cursor:pointer}
+fieldset label{position:relative;display:flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font-weight:600;font-size:16px;cursor:pointer}
 fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
-fieldset label:has(:checked){background:#fff;color:#07535a}
-.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:14px;overflow:hidden;background:var(--panel);color:var(--ink)}
-section{display:flex;flex-direction:column;padding:16px 20px}
-section+section{border-left:2px solid var(--line)}
-section>label{font-weight:600;color:var(--soft)}
-textarea{flex:1;width:100%;min-height:min(46vh,420px);margin:8px 0;padding:0;border:0;outline:0;resize:vertical;background:none;color:inherit;font:400 20px/1.55 "Golos Text",system-ui,sans-serif}
-textarea::placeholder{color:var(--soft)}
-section:focus-within{box-shadow:inset 0 0 0 3px var(--red)}
+fieldset label:has(:checked){border-color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal);color:var(--teal)}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.side{display:flex;flex-direction:column;padding:16px 20px}
+.side+.side{background:var(--tint)}
+.side>label{font-weight:600;color:var(--soft)}
+textarea{flex:1;width:100%;min-height:min(38vh,320px);margin:8px 0;padding:0;border:0;outline:0;resize:vertical;background:none;color:inherit;font:400 20px/1.55 "Onest",system-ui,sans-serif}
+textarea::placeholder{color:var(--soft);opacity:1}
+.side:has(textarea:focus-visible){box-shadow:inset 0 0 0 2px var(--teal)}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .row small{margin-left:auto;font-size:14px;color:var(--soft)}
-button,.file{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:none;color:inherit;font:600 16px "Golos Text",system-ui,sans-serif;cursor:pointer}
-.main{border-color:var(--red);background:var(--red);color:var(--on)}
+button,.file{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;background:none;color:inherit;font:600 16px "Onest",system-ui,sans-serif;cursor:pointer}
+.main{border-color:var(--act);background:var(--act);color:var(--on)}
+button:hover:not(:disabled,.main,[role=tab]),.file:hover{border-color:var(--teal)}
+button:disabled{opacity:.45;cursor:default}
 .file input{position:absolute;width:1px;height:1px;opacity:0}
-button:focus-visible,.file:focus-within,fieldset label:focus-within,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-fieldset label:has(:focus-visible){outline-color:#fff}fieldset label:focus-within:not(:has(:focus-visible)){outline:0}
-#office{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:16px;padding:20px;border-radius:14px;background:var(--panel);color:var(--ink)}
-#office.over{box-shadow:inset 0 0 0 3px var(--red)}
-#office div{flex:1 1 300px}#office .row{flex:none;max-width:100%}#office h2{margin:0 0 4px;font-size:22px;line-height:1.2}#office p{margin:0;overflow-wrap:anywhere}
-button:disabled{opacity:.5;cursor:default}
-footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
-@media(max-width:640px){.panels{grid-template-columns:minmax(0,1fr)}section{padding:14px 16px}section+section{border-left:0;border-top:2px solid var(--line)}textarea{min-height:24vh;font-size:18px}}
+button:focus-visible,.file:focus-within,fieldset label:has(:focus-visible),a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+nav a:focus-visible{outline-color:#fff}
+
+#office{display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:min(56vh,440px);padding:20px}
+#drop{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px 20px;border:2px dashed var(--teal);border-radius:14px;background:var(--tint);text-align:center;cursor:pointer;transition:background .15s}
+#drop:hover,.over #drop{background:light-dark(#d9eeee,#123335)}
+.over #drop{border-style:solid}
+#drop:focus-within:has(:focus-visible){outline:3px solid var(--teal);outline-offset:3px}
+#drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#drop .big{font-size:clamp(20px,2.6vw,28px);line-height:1.25}
+#drop .main{display:inline-flex;align-items:center;min-height:54px;margin:8px 0 4px;padding:0 30px;border-radius:12px;font-weight:600;font-size:18px}
+#drop small{max-width:46ch;font-size:15px;color:var(--soft)}
+.kinds{display:flex;justify-content:center;margin-bottom:10px}
+.kind{display:grid;place-items:end center;flex:none;width:62px;height:76px;padding-bottom:9px;border-radius:8px 22px 8px 8px;color:#fff;font-weight:800;font-size:15px;background:var(--c)}
+.kinds .kind{margin-inline:1px;box-shadow:0 0 0 3px var(--tint);transition:transform .2s}
+.kinds .kind:nth-child(1){transform:rotate(-9deg) translateY(5px)}.kinds .kind:nth-child(2){transform:rotate(-3deg)}.kinds .kind:nth-child(3){transform:rotate(3deg)}.kinds .kind:nth-child(4){transform:rotate(9deg) translateY(5px)}
+#drop:hover .kind,.over .kind{transform:translateY(-6px)}
+.touch{display:none}
+@media(hover:none){.touch{display:inline}.mouse{display:none}}
+#picked{display:grid;gap:20px;width:100%;max-width:620px;margin-inline:auto}
+.doc{display:flex;align-items:center;gap:16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--tint)}
+.doc div{flex:1}
+.doc b{display:block;overflow-wrap:anywhere;font-size:18px;line-height:1.3}
+.doc small{font-size:15px;color:var(--soft)}
+.wide{width:100%;min-height:56px;border-radius:12px;font-size:18px}
+#bar{height:6px;border-radius:3px;overflow:hidden;background:var(--line)}
+#bar::before{content:"";display:block;width:35%;height:100%;border-radius:3px;background:var(--teal);animation:run 1.1s ease-in-out infinite alternate}
+@keyframes run{to{transform:translateX(186%)}}
+#office-status{margin:0;max-width:620px;align-self:center;text-align:center;overflow-wrap:anywhere}
+#office-status:empty{display:none}
+#office-status.good{padding:12px 16px;border-radius:12px;background:light-dark(#dff1ee,#123335)}
+#office-status.bad{padding:12px 16px;border-radius:12px;background:light-dark(#fbdfe4,#4d1626)}
+.note{margin:14px 0 0;color:var(--soft);font-size:16px}
+
+.sec{padding-block:clamp(44px,6vw,80px)}
+.letters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:16px;overflow:hidden}
+.letters div{padding:22px 20px 18px;color:#fff;background:var(--c)}
+.letters .big{display:flex;align-items:baseline;gap:.3em;font-size:clamp(40px,6.4vw,84px)}
+.letters .big s{font-size:.42em;text-decoration:none;opacity:.85}
+.letters p{margin:10px 0 0;font-size:18px}
+.lead{max-width:68ch;margin:20px 0 0}
+.tint{background:var(--tint)}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:0}
+dl div{padding:16px 0;border-top:1px solid var(--line)}
+dt{font-weight:800;font-size:19px}dd{margin:4px 0 0}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding-block:12px;line-height:1.35;font-weight:600;font-size:18px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:600 24px Unbounded,sans-serif;color:var(--act)}
+details[open] summary::after{content:"–"}
+details p{max-width:70ch;margin:0 0 20px}
+footer{background:var(--band);color:#fff;padding-block:28px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer p{margin:0}footer a{font-weight:600}
+
+@media(max-width:760px){
+header{padding-bottom:96px}header canvas{inset:auto 0 0;width:100%;height:150px}
+header h1,header p{max-width:none}header p{margin-bottom:84px;font-size:17px}
+.top{padding:12px}[role=tablist]{width:100%}[role=tab]{flex:1}
+fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}fieldset label{justify-content:center;padding:0 6px;text-align:center;line-height:1.2}
+.panels,dl{grid-template-columns:minmax(0,1fr)}.side{padding:14px 16px}
+textarea{min-height:22vh;font-size:18px}#office{min-height:0;padding:12px}#drop{padding:22px 14px}.doc{gap:12px;padding:12px}
+.letters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kinds .kind,#drop{transition:none}#bar::before{width:100%;animation:none}}
 </style>
 </head>
 <body>
+<header>
+<canvas id="cloth" aria-hidden="true"></canvas>
+<div class="in">
+<nav aria-label="Sahifa bo‘limlari"><a href="#harflar">Yangi harflar</a><a href="#fayllar">Fayllar</a><a href="#savollar">Savollar</a></nav>
+<h1>Özbekça tarjimon</h1>
+<p>Matn va hujjatlarni yangi alifboga, kirillga yoki amaldagi lotinga o‘giring. Bepul, ro‘yxatdan o‘tish shart emas.</p>
+</div>
+</header>
 <main>
-<h1>O‘zbek alifbosi o‘girgichi</h1>
+<div class="in" id="tool">
+<div class="card">
+<div class="top">
+<div role="tablist" aria-label="Nimani o‘girasiz">
+<button type="button" role="tab" id="tab-text" aria-controls="text" aria-selected="true">Matn</button>
+<button type="button" role="tab" id="tab-files" aria-controls="files" aria-selected="false" tabindex="-1">Hujjat</button>
+</div>
 <fieldset>
 <legend>Qaysi alifboga o‘girilsin</legend>
-<label><input type="radio" name="mode" id="mode-new" value="new" checked>Yangi alifbo (ö ğ ş ç)</label>
+<label><input type="radio" name="mode" id="mode-new" value="new" checked>Yangi alifbo</label>
 <label><input type="radio" name="mode" id="mode-cyrillic" value="cyrillic">Кирилл</label>
 <label><input type="radio" name="mode" id="mode-latin" value="latin">Amaldagi lotin</label>
 <label><input type="radio" name="mode" id="mode-marks" value="marks">Faqat apostroflar</label>
 </fieldset>
-<div class="panels">
-<section>
+</div>
+<div class="panels" id="text" role="tabpanel" aria-labelledby="tab-text">
+<div class="side">
 <label for="source" id="source-label">Matningiz</label>
 <textarea id="source" spellcheck="false" placeholder="Matnni shu yerga yozing yoki joylang"></textarea>
-<div class="row"><button id="clear" type="button">Tozalash</button><label class="file">Fayl ochish<input type="file" id="file" accept=".txt,.md,.csv,text/plain"></label><small id="count"></small></div>
-</section>
-<section>
+<div class="row"><button id="clear" type="button">Tozalash</button><label class="file">Fayl ochish<input type="file" id="file"></label><small id="count"></small></div>
+</div>
+<div class="side">
 <label for="result" id="result-label">Natija</label>
 <textarea id="result" readonly spellcheck="false"></textarea>
 <div class="row"><button id="copy" class="main" type="button">Nusxa olish</button><button id="swap" type="button">Teskari o‘girish</button><small id="status" role="status"></small></div>
-</section>
 </div>
-<section id="office" aria-labelledby="office-title">
-<div><h2 id="office-title">Word, Excel, PowerPoint, PDF</h2><p id="office-status" role="status">.docx, .xlsx, .pptx yoki .pdf faylni tanlang yoki shu yerga tashlang. Shrift, jadval va rasmlar saqlanadi. PDF’ning faqat matni olinadi va Word fayl bo‘lib saqlanadi.</p></div>
-<div class="row"><label class="file">Hujjat tanlash<input type="file" id="office-file" accept=".docx,.xlsx,.pptx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation"></label><button id="office-save" class="main" type="button" disabled>O‘girib yuklab olish</button></div>
+</div>
+<div id="files" role="tabpanel" aria-labelledby="tab-files" hidden>
+<div id="office">
+<label id="drop">
+<span class="kinds" aria-hidden="true"><span class="kind" style="--c:#1f5fa8">docx</span><span class="kind" style="--c:#12734a">xlsx</span><span class="kind" style="--c:#b8480f">pptx</span><span class="kind" style="--c:#a3122f">pdf</span></span>
+<span class="big"><span class="mouse">Faylni shu yerga tashlang</span><span class="touch">Faylingizni tanlang</span></span>
+<span class="main">Fayl tanlash</span>
+<small>Word, Excel, PowerPoint, PDF yoki oddiy matn. Eng ko‘pi 50 MB.</small>
+<input type="file" id="office-file" aria-label="Fayl tanlash">
+</label>
+<div id="picked" hidden>
+<div class="doc"><span class="kind" id="doc-kind" aria-hidden="true"></span><div><b id="doc-name"></b><small id="doc-size"></small></div><button id="doc-remove" type="button">Almashtirish</button></div>
+<div id="bar" hidden></div>
+<button id="office-save" class="main wide" type="button"></button>
+</div>
+<p id="office-status" role="status"></p>
+</div>
+</div>
+</div>
+<p class="note">Matn va hujjatlar brauzeringizning o‘zida o‘giriladi va hech qayerga yuborilmaydi.</p>
+</div>
+
+<section class="sec in" id="harflar">
+<h2>To‘rt harf yangicha yoziladi</h2>
+<div class="letters">
+<div style="--c:#b5123b"><span class="big"><s>O‘</s>Ö</span><p>o‘zbek, özbek</p></div>
+<div style="--c:#0b6f73"><span class="big"><s>G‘</s>Ğ</span><p>tog‘, toğ</p></div>
+<div style="--c:#3d2350"><span class="big"><s>Sh</s>Ş</span><p>shahar, şahar</p></div>
+<div style="--c:#a84a06"><span class="big"><s>Ch</s>Ç</span><p>choy, çoy</p></div>
+</div>
+<p class="lead">Yangi alifbo 2026-yil 21-oktabrdagi <a href="https://lex.uz/docs/8548754">O‘RQ-1184-son qonun</a> bilan belgilangan.</p>
+</section>
+
+<section class="tint" id="fayllar"><div class="sec in">
+<h2>Hujjatda nima o‘zgaradi</h2>
+<dl>
+<div><dt>Word</dt><dd>Matn, jadval, sarlavha va izohlar o‘giriladi. Shrift va rasmlar o‘z joyida qoladi.</dd></div>
+<div><dt>Excel</dt><dd>Kataklar va formulalar ichidagi matn birga o‘giriladi, hisob buzilmaydi. Varaq nomlari o‘zgarmaydi.</dd></div>
+<div><dt>PowerPoint</dt><dd>Slaydlar, jadvallar, diagrammalar va ma’ruzachi izohlari o‘giriladi.</dd></div>
+<div><dt>PDF</dt><dd>Faqat matni olinadi va yangi Word fayl bo‘lib saqlanadi. Rasm va joylashuv ko‘chmaydi.</dd></div>
+</dl>
+</div></section>
+
+<section class="sec in" id="savollar">
+<h2>Savollar</h2>
+<details><summary>Kitobim o‘rniga «Øàõìàò» kabi belgilar chiqyapti</summary><p>Bunday matn eski o‘zbek shriftlarida terilgan. Sayt uni taniydi, avval oddiy kirillga tiklaydi, keyin o‘giradi. Boshqa eski shriftlarda ayrim harflar xato chiqishi mumkin.</p></details>
+<details><summary>Natijani tekshirish kerakmi?</summary><p>Ha, muhim hujjatni o‘qib chiqing. Ro‘yxatda yo‘q o‘zlashma so‘zlarda ц, ь va ъ tushib qolishi mumkin, ruscha va inglizcha so‘zlar ham o‘giriladi.</p></details>
+<details><summary>Is’hoq so‘zida tutuq belgisi nega qoldi?</summary><p>Qonun faqat harflarni belgilagan, yangi alifboning batafsil imlo qoidalari hali e’lon qilinmagan. Qoidalar chiqqach, sayt ham moslanadi.</p></details>
+<details><summary>Qaysi fayllar ochilmaydi?</summary><p>Eski .doc, .xls va .ppt hamda parol bilan himoyalangan fayllar. Eskisini avval .docx, .xlsx yoki .pptx qilib saqlang. Skanerlangan sahifadan matn olinmaydi.</p></details>
 </section>
 </main>
-<footer>
-<p>Matn va hujjatlar brauzeringizning o‘zida o‘giriladi va hech qayerga yuborilmaydi.</p>
-<p>Yangi alifbo 2026-yil 21-oktabrdagi <a href="https://lex.uz/docs/8548754">O‘RQ-1184-son qonun</a> bilan belgilangan. Uning batafsil imlo qoidalari hali e’lon qilinmagan, shuning uchun Is’hoq kabi so‘zlarda tutuq belgisi saqlanadi.</p>
-<p>Ro‘yxatda yo‘q o‘zlashma so‘zlarda ц, ь va ъ harflari tushib qolishi mumkin, muhim matnni tekshirib chiqing.</p>
-<p>Python kutubxonasi: <a href="https://pypi.org/project/uzbek-nlp-tools/">uzbek-nlp-tools</a>. Kodi <a href="https://github.com/jozilovdiyor880-ui/uzbek-nlp-tools">GitHub’da</a>.</p>
-</footer>
+<footer><div class="in">
+<p>Dasturchilar uchun: <a href="https://pypi.org/project/uzbek-nlp-tools/">Python kutubxonasi</a></p>
+<p>Ochiq kodli loyiha, <a href="https://github.com/jozilovdiyor880-ui/uzbek-nlp-tools">kodi GitHub’da</a></p>
+</div></footer>
 <script src="loanwords.js"></script>
 <script src="converter.js"></script>
+<script src="encoding.js"></script>
 <script src="office.js"></script>
 <script src="pdf.js"></script>
 <script>
@@ -93,20 +230,44 @@ footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
 
   // The alphabet with more letters in the text; ö ğ ş ç mark the new Latin one.
   const alphabet = (text) => {
+    if (UzbekEncoding.detect(text)) return "cyrillic";
     const latin = (text.match(/[a-zöğşç]/gi) || []).length;
     const cyrillic = (text.match(/[а-яёўқғҳ]/gi) || []).length;
     if (cyrillic > latin) return "cyrillic";
     return /[öğşç]/i.test(text) ? "new" : "latin";
   };
 
+  // Text and Hujjat tabs
+  const tabs = { text: $("tab-text"), files: $("tab-files") };
+  const tab = () => (tabs.files.ariaSelected === "true" ? "files" : "text");
+  const openTab = (name) => {
+    for (const key in tabs) {
+      tabs[key].ariaSelected = String(key === name);
+      tabs[key].tabIndex = key === name ? 0 : -1;
+      $(key).hidden = key !== name;
+    }
+  };
+  for (const key in tabs) {
+    const other = key === "text" ? "files" : "text";
+    tabs[key].addEventListener("click", () => { openTab(key); update(); });
+    tabs[key].addEventListener("keydown", (event) => {
+      if (!/^Arrow(?:Left|Right)$/.test(event.key)) return;
+      openTab(other);
+      update();
+      tabs[other].focus();
+    });
+  }
+
   const update = () => {
     const text = source.value;
-    result.value = UzbekOffice.convertText(text, convert[mode()]);
-    $("source-label").textContent = text.trim() ? NAMES[alphabet(text)] : "Matningiz";
+    const restore = UzbekEncoding.detect(text);
+    result.value = UzbekOffice.convertText(restore ? restore(text) : text, convert[mode()]);
+    $("source-label").textContent = restore ? "Eski shriftdagi kirill" : text.trim() ? NAMES[alphabet(text)] : "Matningiz";
     $("result-label").textContent = NAMES[mode()];
     $("count").textContent = `${(text.match(/\S+/g) || []).length} so‘z, ${text.length} belgi`;
     status.textContent = "";
-    try { localStorage.setItem(KEY, JSON.stringify({ text, mode: mode() })); } catch {}
+    showFile();
+    try { localStorage.setItem(KEY, JSON.stringify({ text, mode: mode(), tab: tab() })); } catch {}
   };
 
   let saved = null;
@@ -114,6 +275,7 @@ footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
   source.value = typeof saved?.text === "string" ? saved.text : SAMPLE;
   const savedMode = saved && $("mode-" + saved.mode);
   if (savedMode) savedMode.checked = true;
+  if (saved?.tab === "files") openTab("files");
 
   source.addEventListener("input", update);
   document.querySelector("fieldset").addEventListener("change", update);
@@ -133,68 +295,161 @@ footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
       status.textContent = "Matn belgilandi, endi nusxalang";
     }
   });
-  $("file").addEventListener("change", async (event) => {
-    const file = event.target.files[0];
-    event.target.value = "";
-    if (!file) return;
-    if (/\.(?:(?:doc|xls|ppt)x?|pdf)$/i.test(file.name)) { chooseOffice(file); return; }
-    if (file.size > 2e6) { status.textContent = "Fayl 2 MB dan katta"; return; }
-    source.value = await file.text();
-    update();
-  });
 
-  // Word, Excel and PowerPoint files
-  const office = $("office"), officeStatus = $("office-status"), save = $("office-save");
+  // Files. The Hujjat tab shows the drop area or the chosen file, which is
+  // ready, busy (being converted) or done (saved, can be saved again).
+  const ACCEPT = ".docx,.xlsx,.pptx,.pdf,.txt,.md,.csv,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation";
+  const tool = $("tool"), officeStatus = $("office-status"), save = $("office-save");
   const ENDINGS = { new: "yangi-alifbo", cyrillic: "kirill", latin: "lotin", marks: "tuzatilgan" };
+  const ACTIONS = { new: "Yangi alifboga o‘girish", cyrillic: "Kirillga o‘girish", latin: "Amaldagi lotinga o‘girish", marks: "Apostroflarni tuzatish" };
+  const COLORS = { docx: "#1f5fa8", xlsx: "#12734a", pptx: "#b8480f", pdf: "#a3122f" };
   const ERRORS = {
-    "not-office": "Bu .docx, .xlsx, .pptx yoki .pdf fayl emas yoki parol bilan himoyalangan. Eski .doc, .xls va .ppt fayllarni avval yangi formatda saqlang.",
+    old: "Bu eski formatdagi fayl. Uni Word, Excel yoki PowerPoint’da .docx, .xlsx yoki .pptx qilib saqlab, qayta tanlang.",
+    big: "Fayl juda katta. Eng ko‘pi 50 MB, oddiy matn uchun 2 MB.",
+    "not-office": "Bu fayl turi ochilmaydi yoki parol bilan himoyalangan. .docx, .xlsx, .pptx yoki .pdf faylni tanlang.",
     damaged: "Faylni o‘qib bo‘lmadi, u buzilgan bo‘lishi mumkin.",
     "no-text": "Hujjatda matn topilmadi. Rasm yoki skanerlangan sahifadagi yozuv o‘girilmaydi.",
     "pdf-locked": "PDF parol bilan himoyalangan. Avval parolini olib tashlang.",
     "same-columns": "Jadvalning ikki ustuni o‘girilgach bir xil nomli bo‘lib qoladi. Birining nomini o‘zgartirib, qayta urining.",
   };
-  let officeFile = null;
+  let officeFile = null, output = null, busy = false;
 
-  const chooseOffice = (file) => {
-    const tooBig = file.size > 50e6;
-    officeFile = tooBig ? null : file;
-    save.disabled = tooBig;
-    officeStatus.textContent = tooBig ? "Fayl 50 MB dan katta" : `${file.name} tanlandi. Yuqorida alifboni tanlang va yuklab oling.`;
-    office.scrollIntoView({ block: "nearest" });
+  const say = (text, look = "") => { officeStatus.textContent = text; officeStatus.className = look; };
+  const showFile = () => {
+    $("drop").hidden = Boolean(officeFile);
+    $("picked").hidden = !officeFile;
+    $("bar").hidden = !busy;
+    save.disabled = busy;
+    $("doc-remove").disabled = busy;
+    save.textContent = busy ? "O‘girilmoqda…" : output ? "Yana yuklab olish" : ACTIONS[mode()];
   };
-  $("office-file").addEventListener("change", (event) => {
-    if (event.target.files[0]) chooseOffice(event.target.files[0]);
-    event.target.value = "";
+  const download = () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(output.blob);
+    link.download = output.name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  };
+  const chooseOffice = (file) => {
+    const ending = file.name.match(/\.(\w+)$/)?.[1].toLowerCase();
+    const error = /^(?:doc|xls|ppt)$/.test(ending) ? "old" : file.size > 50e6 ? "big" : ending && !COLORS[ending] ? "not-office" : "";
+    officeFile = error ? null : file;
+    output = null;
+    $("doc-kind").textContent = ending || "";
+    $("doc-kind").style.setProperty("--c", COLORS[ending] || "#5a4a56");
+    $("doc-name").textContent = file.name;
+    $("doc-size").textContent = file.size < 1e6 ? `${Math.ceil(file.size / 1e3)} KB` : `${(file.size / 1e6).toFixed(1).replace(".", ",")} MB`;
+    say(ERRORS[error] || "", error && "bad");
+    openTab("files");
+    update();
+    if (officeFile) save.focus({ preventScroll: true });
+  };
+  // Plain text goes to the Matn tab, everything else is a document.
+  const openFile = async (file) => {
+    if (!file || busy) return;
+    if (!/\.(?:txt|md|csv)$/i.test(file.name)) return chooseOffice(file);
+    if (file.size > 2e6) {
+      officeFile = output = null;
+      openTab("files");
+      say(ERRORS.big, "bad");
+      return showFile();
+    }
+    source.value = await file.text();
+    openTab("text");
+    update();
+  };
+  for (const id of ["file", "office-file"]) {
+    $(id).accept = ACCEPT;
+    $(id).addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      event.target.value = "";
+      openFile(file);
+    });
+  }
+  $("doc-remove").addEventListener("click", () => $("office-file").click());
+  document.querySelector("fieldset").addEventListener("change", () => {
+    if (busy || !officeFile) return;
+    output = null;
+    say("");
+    showFile();
   });
-  office.addEventListener("dragover", (event) => { event.preventDefault(); office.classList.add("over"); });
-  office.addEventListener("dragleave", () => office.classList.remove("over"));
-  office.addEventListener("drop", (event) => {
+  // A file can be dropped anywhere on the page.
+  document.addEventListener("dragover", (event) => {
+    if (![...event.dataTransfer.types].includes("Files")) return;
     event.preventDefault();
-    office.classList.remove("over");
-    if (event.dataTransfer.files[0]) chooseOffice(event.dataTransfer.files[0]);
+    openTab("files");
+    tool.classList.add("over");
+  });
+  document.addEventListener("dragleave", (event) => { if (!event.relatedTarget) tool.classList.remove("over"); });
+  document.addEventListener("drop", (event) => {
+    tool.classList.remove("over");
+    if (!event.dataTransfer.files[0]) return;
+    event.preventDefault();
+    openFile(event.dataTransfer.files[0]);
   });
   save.addEventListener("click", async () => {
+    if (output) return download();
     const file = officeFile, to = mode();
-    save.disabled = true;
-    officeStatus.textContent = "O‘girilmoqda…";
+    busy = true;
+    say("");
+    showFile();
     try {
       const buffer = await file.arrayBuffer();
       const isPdf = new TextDecoder("latin1").decode(buffer.slice(0, 1024)).includes("%PDF-");
-      const { blob, kind, count, pivot } = await (isPdf ? UzbekPdf.convertPdf : UzbekOffice.convertFile)(buffer, convert[to]);
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = `${file.name.replace(/\.\w+$/, "")}-${ENDINGS[to]}.${kind}`;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-      officeStatus.textContent = `Tayyor: ${link.download} (${count} ta ${kind === "xlsx" ? "matnli katak" : "paragraf"}, ${NAMES[to]}).` +
-        (pivot ? " Faylda pivot jadval bor, uning maydonlarini qayta tekshiring." : "") +
-        (isPdf ? " PDF matni Word faylga ko‘chirildi, joylashuvini tekshirib chiqing." : "");
+      const { blob, kind, count, pivot, restored } = await (isPdf ? UzbekPdf.convertPdf : UzbekOffice.convertFile)(buffer, convert[to]);
+      const name = `${file.name.replace(/\.\w+$/, "")}-${ENDINGS[to]}.${kind}`;
+      if (to === mode()) output = { blob, name };
+      busy = false;
+      if (output) {
+        download();
+        say(`Tayyor: ${name} (${count} ta ${kind === "xlsx" ? "matnli katak" : "paragraf"}, ${NAMES[to]}).` +
+          (restored ? " Eski shriftdagi matn oddiy kirillga tiklandi." : "") +
+          (pivot ? " Faylda pivot jadval bor, uning maydonlarini qayta tekshiring." : "") +
+          (isPdf ? " PDF matni Word faylga ko‘chirildi, joylashuvini tekshirib chiqing." : ""), "good");
+      }
     } catch (error) {
-      officeStatus.textContent = ERRORS[error.message] || "Faylni o‘girib bo‘lmadi. Brauzeringizni yangilab ko‘ring.";
+      say(ERRORS[error.message] || "Faylni o‘girib bo‘lmadi. Brauzeringizni yangilab ko‘ring.", "bad");
     }
-    save.disabled = false;
+    busy = false;
+    showFile();
   });
+  showFile();
   update();
+
+  // Adras: every thread is dyed before weaving, so the edges of the pattern are
+  // feathered. Each thread is drawn on its own, shifted a little up or down.
+  const cloth = $("cloth");
+  const LAYERS = [["#f6bd2c", 1], ["#1d1420", 0.86], ["#fff6ea", 0.72], ["#0b7f84", 0.6], ["#fff6ea", 0.4], ["#d3164a", 0.3], ["#f6bd2c", 0.1]];
+  const draw = () => {
+    const { clientWidth: width, clientHeight: height } = cloth;
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    cloth.width = width * scale;
+    cloth.height = height * scale;
+    const pen = cloth.getContext("2d");
+    pen.scale(scale, scale);
+    let seed = 7;
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const tile = Math.max(150, Math.min(230, width / 2.4)), tall = tile * 1.5, thread = 2.5;
+    pen.fillStyle = "#8f0d30";
+    pen.fillRect(0, 0, width, height);
+    for (let x = 0; x < width; x += thread) {
+      const column = Math.floor(x / tile);
+      const across = Math.abs((x / tile - column) * 2 - 1); // 0 in the middle of a motif, 1 at its edge
+      const shift = (random() - 0.5) * 16 + (Math.floor(x / 10) % 2) * 7;
+      for (let y = (column % 2 ? 0 : -tall / 2); y < height + tall; y += tall) {
+        for (const [color, size] of LAYERS) {
+          if (across >= size) continue;
+          const half = (tall / 2) * size * (1 - (across / size) ** 1.5) * 0.96;
+          pen.fillStyle = color;
+          pen.fillRect(x, y - half + shift + random() * 5, thread, half * 2 - random() * 5);
+        }
+      }
+      pen.fillStyle = x % 5 ? "#0000000d" : "#ffffff14";
+      pen.fillRect(x, 0, 1, height);
+    }
+  };
+  const resized = new ResizeObserver(draw);
+  resized.observe(cloth);
 }
 </script>
 </body>

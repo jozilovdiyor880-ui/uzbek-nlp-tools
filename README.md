@@ -2,6 +2,8 @@
 
 A lightweight, dependency-free Python library for Uzbek text normalization, apostrophe standardization, and conversion between Cyrillic, the 1995 Latin alphabet and the new Latin alphabet (`ö`, `ğ`, `ş`, `ç`).
 
+**[Try it in your browser](https://jozilovdiyor880-ui.github.io/uzbek-nlp-tools/)**, no installation needed.
+
 ## Features
 
 - **Apostrophe Normalization:** Standardizes inconsistent Uzbek apostrophes (`o'`, `g'`, `o‘`, `g‘`, and *tutuq belgisi* `’`) without touching quotation marks.
@@ -68,9 +70,10 @@ The commands are `cyrillic`, `latin`, `new-latin`, `clean` and `detect`.
 
 ## Web page
 
-The [docs](https://github.com/jozilovdiyor880-ui/uzbek-nlp-tools/tree/main/docs)
-folder holds a converter that runs entirely in the browser: open
-`docs/index.html`. Its rules mirror the Python code, and `test_web.py` checks
+The [online converter](https://jozilovdiyor880-ui.github.io/uzbek-nlp-tools/)
+runs entirely in the browser, so the text is not sent anywhere. Its source is in the
+[docs](https://github.com/jozilovdiyor880-ui/uzbek-nlp-tools/tree/main/docs) folder.
+Its rules mirror the Python code, and `test_web.py` checks
 that both give the same results (this test needs Node.js).
 
 ## Limitations

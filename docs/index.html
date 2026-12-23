@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>O‘zbek alifbosi o‘girgichi</title>
-<meta name="claude:search" content="Uzbek Latin to Cyrillic converter in both directions, including the new Latin alphabet with ö, ğ, ş and ç. Type or paste text, or open a .txt file, and the converted text appears at once, ready to copy. Word, Excel and PowerPoint files (.docx, .xlsx, .pptx) are converted with their formatting kept and saved as a new file. Turquoise page with two large text panels. Also called an Uzbek transliterator or alphabet converter.">
+<meta name="claude:search" content="Uzbek Latin to Cyrillic converter in both directions, including the new Latin alphabet with ö, ğ, ş and ç. Type or paste text, or open a .txt file, and the converted text appears at once, ready to copy. Word, Excel and PowerPoint files (.docx, .xlsx, .pptx) are converted with their formatting kept and saved as a new file; text from a PDF is saved as a Word file. Turquoise page with two large text panels. Also called an Uzbek transliterator or alphabet converter.">
 <meta name="description" content="O‘zbekcha matnni yangi alifboga, kirillga va amaldagi lotinga bir zumda o‘giring.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap">
@@ -65,8 +65,8 @@ footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
 </section>
 </div>
 <section id="office" aria-labelledby="office-title">
-<div><h2 id="office-title">Word, Excel, PowerPoint</h2><p id="office-status" role="status">.docx, .xlsx yoki .pptx faylni tanlang yoki shu yerga tashlang. Shrift, jadval va rasmlar saqlanadi.</p></div>
-<div class="row"><label class="file">Hujjat tanlash<input type="file" id="office-file" accept=".docx,.xlsx,.pptx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation"></label><button id="office-save" class="main" type="button" disabled>O‘girib yuklab olish</button></div>
+<div><h2 id="office-title">Word, Excel, PowerPoint, PDF</h2><p id="office-status" role="status">.docx, .xlsx, .pptx yoki .pdf faylni tanlang yoki shu yerga tashlang. Shrift, jadval va rasmlar saqlanadi. PDF’ning faqat matni olinadi va Word fayl bo‘lib saqlanadi.</p></div>
+<div class="row"><label class="file">Hujjat tanlash<input type="file" id="office-file" accept=".docx,.xlsx,.pptx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation"></label><button id="office-save" class="main" type="button" disabled>O‘girib yuklab olish</button></div>
 </section>
 </main>
 <footer>
@@ -78,6 +78,7 @@ footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
 <script src="loanwords.js"></script>
 <script src="converter.js"></script>
 <script src="office.js"></script>
+<script src="pdf.js"></script>
 <script>
 {
   const $ = (id) => document.getElementById(id);
@@ -136,7 +137,7 @@ footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
     const file = event.target.files[0];
     event.target.value = "";
     if (!file) return;
-    if (/\.(?:doc|xls|ppt)x?$/i.test(file.name)) { chooseOffice(file); return; }
+    if (/\.(?:(?:doc|xls|ppt)x?|pdf)$/i.test(file.name)) { chooseOffice(file); return; }
     if (file.size > 2e6) { status.textContent = "Fayl 2 MB dan katta"; return; }
     source.value = await file.text();
     update();
@@ -146,9 +147,10 @@ footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
   const office = $("office"), officeStatus = $("office-status"), save = $("office-save");
   const ENDINGS = { new: "yangi-alifbo", cyrillic: "kirill", latin: "lotin", marks: "tuzatilgan" };
   const ERRORS = {
-    "not-office": "Bu .docx, .xlsx yoki .pptx fayl emas yoki parol bilan himoyalangan. Eski .doc, .xls va .ppt fayllarni avval yangi formatda saqlang.",
+    "not-office": "Bu .docx, .xlsx, .pptx yoki .pdf fayl emas yoki parol bilan himoyalangan. Eski .doc, .xls va .ppt fayllarni avval yangi formatda saqlang.",
     damaged: "Faylni o‘qib bo‘lmadi, u buzilgan bo‘lishi mumkin.",
     "no-text": "Hujjatda matn topilmadi. Rasm yoki skanerlangan sahifadagi yozuv o‘girilmaydi.",
+    "pdf-locked": "PDF parol bilan himoyalangan. Avval parolini olib tashlang.",
     "same-columns": "Jadvalning ikki ustuni o‘girilgach bir xil nomli bo‘lib qoladi. Birining nomini o‘zgartirib, qayta urining.",
   };
   let officeFile = null;
@@ -176,14 +178,17 @@ footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
     save.disabled = true;
     officeStatus.textContent = "O‘girilmoqda…";
     try {
-      const { blob, kind, count, pivot } = await UzbekOffice.convertFile(await file.arrayBuffer(), convert[to]);
+      const buffer = await file.arrayBuffer();
+      const isPdf = new TextDecoder("latin1").decode(buffer.slice(0, 1024)).includes("%PDF-");
+      const { blob, kind, count, pivot } = await (isPdf ? UzbekPdf.convertPdf : UzbekOffice.convertFile)(buffer, convert[to]);
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
       link.download = `${file.name.replace(/\.\w+$/, "")}-${ENDINGS[to]}.${kind}`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 60000);
       officeStatus.textContent = `Tayyor: ${link.download} (${count} ta ${kind === "xlsx" ? "matnli katak" : "paragraf"}, ${NAMES[to]}).` +
-        (pivot ? " Faylda pivot jadval bor, uning maydonlarini qayta tekshiring." : "");
+        (pivot ? " Faylda pivot jadval bor, uning maydonlarini qayta tekshiring." : "") +
+        (isPdf ? " PDF matni Word faylga ko‘chirildi, joylashuvini tekshirib chiqing." : "");
     } catch (error) {
       officeStatus.textContent = ERRORS[error.message] || "Faylni o‘girib bo‘lmadi. Brauzeringizni yangilab ko‘ring.";
     }

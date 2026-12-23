@@ -22,7 +22,7 @@ const UzbekOffice = (() => {
     },
   };
 
-  // The message is one of: not-office, damaged, no-text, same-columns.
+  // The message is one of: not-office, damaged, no-text, same-columns, pdf-locked.
   class OfficeError extends Error {}
 
   // --- Text -------------------------------------------------------------------
@@ -403,7 +403,41 @@ const UzbekOffice = (() => {
     return { blob: writeZip(entries, KINDS[kind].mime), kind, count, pivot };
   }
 
-  return { convertText, convertPieces, convertFormula, convertFile, OfficeError };
+  // Makes a new Word document. pages: lists of { text, size, center } paragraphs.
+  function createDocx(pages) {
+    const w = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+    const types = "http://schemas.openxmlformats.org/package/2006";
+    const head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+    const clean = (text) => text.replace(/[\0-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g, "");
+    const body = pages.map((page, n) =>
+      page.map(({ text, size, center }, i) => {
+        const runs = clean(text).split("\t")
+          .map((part) => `<w:t xml:space="preserve">${encode(part)}</w:t>`).join("<w:tab/>");
+        const start = n > 0 && i === 0 ? "<w:pageBreakBefore/>" : "";
+        const half = Math.min(144, Math.max(12, Math.round(size * 2)));
+        return `<w:p><w:pPr>${start}<w:spacing w:after="120"/>${center ? '<w:jc w:val="center"/>' : ""}</w:pPr>` +
+          '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>' +
+          `<w:sz w:val="${half}"/></w:rPr>${runs}</w:r></w:p>`;
+      }).join("")).join("");
+    const files = {
+      "[Content_Types].xml":
+        `${head}<Types xmlns="${types}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>` +
+        `<Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${KINDS.docx.mime}.main+xml"/></Types>`,
+      "_rels/.rels":
+        `${head}<Relationships xmlns="${types}/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`,
+      "word/document.xml":
+        `${head}<w:document ${w}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>` +
+        '<w:pgMar w:top="1134" w:right="850" w:bottom="1134" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>',
+    };
+    const encoder = new TextEncoder();
+    const entries = Object.entries(files).map(([path, content]) => {
+      const data = encoder.encode(content);
+      return { name: encoder.encode(path), flags: 0, method: 0, time: 0x00210000, crc: crc32(data), size: data.length, data };
+    });
+    return writeZip(entries, KINDS.docx.mime);
+  }
+
+  return { convertText, convertPieces, convertFormula, convertFile, createDocx, OfficeError };
 })();
 
 if (typeof module !== "undefined") module.exports = UzbekOffice;

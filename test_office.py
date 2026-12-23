@@ -8,6 +8,7 @@ import subprocess
 import unittest
 import zipfile
 from pathlib import Path
+from xml.etree import ElementTree
 
 SCRIPT = """
 const web = require("./docs/converter.js");
@@ -205,6 +206,43 @@ class TestPowerPoint(unittest.TestCase):
         self.assertIn("Click here to choose", layout)
         self.assertIn("Yoş", layout)
         self.assertIn("<c:f>shahar!A1</c:f><c:strCache><c:pt><c:v>Şoş</c:v>", files["ppt/charts/chart1.xml"])
+
+
+PDF_SCRIPT = """
+const { toLines, toParagraphs } = require("./docs/pdf.js");
+const { createDocx } = require("./docs/office.js");
+const items = JSON.parse(require("fs").readFileSync(0, "utf8")).map(([str, x, y, width, size = 10]) =>
+  ({ str, width, transform: [size, 0, 0, size, x, y] }));
+const page = toParagraphs(toLines(items), 600);
+createDocx([page, page]).arrayBuffer().then((file) =>
+  process.stdout.write(JSON.stringify({ page, file: Buffer.from(file).toString("base64") })));
+"""
+
+
+@unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
+class TestPdf(unittest.TestCase):
+    def test_paragraphs(self):
+        items = [
+            ["Hisobot", 270, 800, 60, 16],
+            ["Toshkent ", 65, 760, 100], ["mak-", 450, 760, 100], ["шаҳридаги", 170, 760, 278],
+            ["tab va o‘quv", 50, 748, 500], ["markazi.", 50, 736, 60],
+            ["1. Birinchi", 50, 724, 500], ["2. Ikkinchi", 50, 712, 80],
+            ["Ism", 50, 690, 20], ["Yosh <5", 200, 690, 40],
+        ]
+        output = subprocess.run(
+            ["node", "-e", PDF_SCRIPT], input=json.dumps(items), capture_output=True,
+            check=True, encoding="utf-8", cwd=Path(__file__).parent,
+        ).stdout
+        result = json.loads(output)
+        self.assertEqual([item["text"] for item in result["page"]], [
+            "Hisobot", "Toshkent шаҳридаги maktab va o‘quv markazi.",
+            "1. Birinchi", "2. Ikkinchi", "Ism\tYosh <5",
+        ])
+        self.assertEqual([item["center"] for item in result["page"]], [True] + [False] * 4)
+        document = parts(result)["word/document.xml"]
+        ElementTree.fromstring(document)
+        self.assertIn("Yosh &lt;5", document)
+        self.assertEqual(document.count("<w:pageBreakBefore/>"), 1)
 
 
 if __name__ == "__main__":

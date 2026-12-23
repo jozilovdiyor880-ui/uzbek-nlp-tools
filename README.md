@@ -73,8 +73,7 @@ The commands are `cyrillic`, `latin`, `new-latin`, `clean` and `detect`.
 The online converter, [Özbekça tarjimon](https://jozilovdiyor880-ui.github.io/uzbek-nlp-tools/),
 runs entirely in the browser, so the text is not sent anywhere. It also
 converts Word, Excel and PowerPoint files (`.docx`, `.xlsx`, `.pptx`) and keeps their formatting. Text from a PDF
-is saved as a Word file; [pdf.js](https://mozilla.github.io/pdf.js/) reads the PDF. For translating into other
-languages it opens Google Translate with the text filled in. The source is in the
+is saved as a Word file; [pdf.js](https://mozilla.github.io/pdf.js/) reads the PDF. Its source is in the
 [docs](https://github.com/jozilovdiyor880-ui/uzbek-nlp-tools/tree/main/docs) folder.
 Its rules mirror the Python code, and `test_web.py` checks
 that both give the same results (this test needs Node.js).

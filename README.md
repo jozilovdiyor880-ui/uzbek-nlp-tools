@@ -71,7 +71,8 @@ The commands are `cyrillic`, `latin`, `new-latin`, `clean` and `detect`.
 ## Web page
 
 The [online converter](https://jozilovdiyor880-ui.github.io/uzbek-nlp-tools/)
-runs entirely in the browser, so the text is not sent anywhere. Its source is in the
+runs entirely in the browser, so the text is not sent anywhere. It also
+converts Word documents (`.docx`) and keeps their formatting. Its source is in the
 [docs](https://github.com/jozilovdiyor880-ui/uzbek-nlp-tools/tree/main/docs) folder.
 Its rules mirror the Python code, and `test_web.py` checks
 that both give the same results (this test needs Node.js).

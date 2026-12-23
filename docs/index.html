@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>O‘zbek alifbosi o‘girgichi</title>
+<meta name="claude:search" content="Uzbek Latin to Cyrillic converter in both directions, including the new Latin alphabet with ö, ğ, ş and ç. Type or paste text, or open a .txt file, and the converted text appears at once, ready to copy. Turquoise page with two large text panels. Also called an Uzbek transliterator or alphabet converter.">
+<meta name="description" content="O‘zbekcha matnni yangi alifboga, kirillga va amaldagi lotinga bir zumda o‘giring.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0b8a94,#05363c);--panel:light-dark(#fff,#0b2226);--ink:light-dark(#0c2427,#e6f4f4);--soft:light-dark(#4a6366,#9dbcbe);--line:light-dark(#c9dcdd,#24474c);--red:light-dark(#b3123f,#ff7d9c);--on:light-dark(#fff,#2b0410)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:#fff;font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+main,footer{max-width:1240px;margin:auto;padding:clamp(20px,4vw,44px) max(4vw,16px)}
+main{padding-bottom:12px}footer{padding-top:12px}
+h1{margin:0 0 20px;font-size:clamp(32px,6vw,48px);font-weight:800;line-height:1.05}
+fieldset{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;border:0}
+legend{position:absolute;clip-path:inset(50%)}
+fieldset label{position:relative;display:flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid #fff;border-radius:8px;font-weight:600;cursor:pointer}
+fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+fieldset label:has(:checked){background:#fff;color:#07535a}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:14px;overflow:hidden;background:var(--panel);color:var(--ink)}
+section{display:flex;flex-direction:column;padding:16px 20px}
+section+section{border-left:2px solid var(--line)}
+section>label{font-weight:600;color:var(--soft)}
+textarea{flex:1;width:100%;min-height:min(46vh,420px);margin:8px 0;padding:0;border:0;outline:0;resize:vertical;background:none;color:inherit;font:400 20px/1.55 "Golos Text",system-ui,sans-serif}
+textarea::placeholder{color:var(--soft)}
+section:focus-within{box-shadow:inset 0 0 0 3px var(--red)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.row small{margin-left:auto;font-size:14px;color:var(--soft)}
+button,.file{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:none;color:inherit;font:600 16px "Golos Text",system-ui,sans-serif;cursor:pointer}
+.main{border-color:var(--red);background:var(--red);color:var(--on)}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+button:focus-visible,.file:focus-within,fieldset label:focus-within,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+fieldset label:has(:focus-visible){outline-color:#fff}fieldset label:focus-within:not(:has(:focus-visible)){outline:0}
+footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
+@media(max-width:640px){.panels{grid-template-columns:minmax(0,1fr)}section{padding:14px 16px}section+section{border-left:0;border-top:2px solid var(--line)}textarea{min-height:24vh;font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<h1>O‘zbek alifbosi o‘girgichi</h1>
+<fieldset>
+<legend>Qaysi alifboga o‘girilsin</legend>
+<label><input type="radio" name="mode" id="mode-new" value="new" checked>Yangi alifbo (ö ğ ş ç)</label>
+<label><input type="radio" name="mode" id="mode-cyrillic" value="cyrillic">Кирилл</label>
+<label><input type="radio" name="mode" id="mode-latin" value="latin">Amaldagi lotin</label>
+<label><input type="radio" name="mode" id="mode-marks" value="marks">Faqat apostroflar</label>
+</fieldset>
+<div class="panels">
+<section>
+<label for="source" id="source-label">Matningiz</label>
+<textarea id="source" spellcheck="false" placeholder="Matnni shu yerga yozing yoki joylang"></textarea>
+<div class="row"><button id="clear" type="button">Tozalash</button><label class="file">Fayl ochish<input type="file" id="file" accept=".txt,.md,.csv,text/plain"></label><small id="count"></small></div>
+</section>
+<section>
+<label for="result" id="result-label">Natija</label>
+<textarea id="result" readonly spellcheck="false"></textarea>
+<div class="row"><button id="copy" class="main" type="button">Nusxa olish</button><button id="swap" type="button">Teskari o‘girish</button><small id="status" role="status"></small></div>
+</section>
+</div>
+</main>
+<footer>
+<p>Matn brauzeringizning o‘zida o‘giriladi va hech qayerga yuborilmaydi.</p>
+<p>Yangi alifbo 2026-yil 21-oktabrdagi <a href="https://lex.uz/docs/8548754">O‘RQ-1184-son qonun</a> bilan belgilangan. Uning batafsil imlo qoidalari hali e’lon qilinmagan, shuning uchun Is’hoq kabi so‘zlarda tutuq belgisi saqlanadi.</p>
+<p>Ro‘yxatda yo‘q o‘zlashma so‘zlarda ц, ь va ъ harflari tushib qolishi mumkin, muhim matnni tekshirib chiqing.</p>
+<p>Python kutubxonasi: <a href="https://pypi.org/project/uzbek-nlp-tools/">uzbek-nlp-tools</a>. Kodi <a href="https://github.com/jozilovdiyor880-ui/uzbek-nlp-tools">GitHub’da</a>.</p>
+</footer>
+<script src="loanwords.js"></script>
+<script src="converter.js"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const source = $("source"), result = $("result"), status = $("status");
+  const KEY = "uzbek-nlp-web";
+  const SAMPLE = "Assalomu alaykum! O'zbekiston - go'zal yurt.\nToshkent shahri chiroyli. Ertaga Is'hoq bilan sirkka boramiz.";
+  const NAMES = { new: "Yangi alifbo", cyrillic: "Кирилл", latin: "Amaldagi lotin", marks: "Tuzatilgan matn" };
+  const convert = {
+    new: UzbekNLP.toNewLatin, cyrillic: UzbekNLP.toCyrillic, latin: UzbekNLP.toLatin, marks: UzbekNLP.normalizeApostrophes,
+  };
+  const mode = () => document.querySelector("[name=mode]:checked").value;
+
+  // The alphabet with more letters in the text; ö ğ ş ç mark the new Latin one.
+  const alphabet = (text) => {
+    const latin = (text.match(/[a-zöğşç]/gi) || []).length;
+    const cyrillic = (text.match(/[а-яёўқғҳ]/gi) || []).length;
+    if (cyrillic > latin) return "cyrillic";
+    return /[öğşç]/i.test(text) ? "new" : "latin";
+  };
+
+  const update = () => {
+    const text = source.value;
+    result.value = convert[mode()](text);
+    $("source-label").textContent = text.trim() ? NAMES[alphabet(text)] : "Matningiz";
+    $("result-label").textContent = NAMES[mode()];
+    $("count").textContent = `${(text.match(/\S+/g) || []).length} so‘z, ${text.length} belgi`;
+    status.textContent = "";
+    try { localStorage.setItem(KEY, JSON.stringify({ text, mode: mode() })); } catch {}
+  };
+
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY)); } catch {}
+  source.value = typeof saved?.text === "string" ? saved.text : SAMPLE;
+  const savedMode = saved && $("mode-" + saved.mode);
+  if (savedMode) savedMode.checked = true;
+
+  source.addEventListener("input", update);
+  document.querySelector("fieldset").addEventListener("change", update);
+  $("clear").addEventListener("click", () => { source.value = ""; update(); source.focus(); });
+  $("swap").addEventListener("click", () => {
+    const from = alphabet(source.value);
+    source.value = result.value;
+    if (mode() !== "marks") $("mode-" + from).checked = true;
+    update();
+  });
+  $("copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(result.value);
+      status.textContent = "Nusxa olindi";
+    } catch {
+      result.select();
+      status.textContent = "Matn belgilandi, endi nusxalang";
+    }
+  });
+  $("file").addEventListener("change", async (event) => {
+    const file = event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
+    if (file.size > 2e6) { status.textContent = "Fayl 2 MB dan katta"; return; }
+    source.value = await file.text();
+    update();
+  });
+  update();
+}
+</script>
+</body>
+</html>

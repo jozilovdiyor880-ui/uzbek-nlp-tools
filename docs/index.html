@@ -20,118 +20,7 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&family=Unbounded:wght@600&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#161014);--panel:light-dark(#fff,#221820);--ink:light-dark(#1d1420,#f6ecf0);--soft:light-dark(#665965,#bba9b4);--line:light-dark(#dfd5db,#43333e);--band:light-dark(#b5123b,#6d0c27);--act:light-dark(#b5123b,#ff8aa3);--on:light-dark(#fff,#2b0410);--teal:light-dark(#0b6f73,#5cc6c9);--sun:#f6bd2c;--tint:light-dark(#fdeef1,#2f1c26)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Onest",system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:Unbounded,"Onest",system-ui,sans-serif;font-weight:600;line-height:1.1}
-h2{margin:0 0 20px;font-size:clamp(24px,3.6vw,36px)}
-a{color:inherit}
-.in{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
-[hidden]{display:none!important}
-
-header{position:relative;background:var(--band);color:#fff;padding-bottom:104px;overflow:hidden}
-header canvas{position:absolute;inset:0 0 0 auto;width:44%;height:100%}
-header .in{position:relative}
-nav{display:flex;flex-wrap:wrap;gap:4px 24px;padding-block:14px}
-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
-nav a:hover{text-decoration:underline;text-underline-offset:4px}
-header h1{max-width:52%;margin:clamp(12px,3vw,36px) 0 12px;font-size:clamp(31px,5vw,62px)}
-header p{max-width:46%;margin:0 0 28px;font-size:18px}
-
-#tool{position:relative;margin-top:-76px}
-.card{border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 18px 40px -22px #1d142080;overflow:hidden}
-.top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line)}
-[role=tablist]{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--tint)}
-[role=tab]{border:0;border-radius:9px}
-[role=tab][aria-selected=true]{background:var(--act);color:var(--on)}
-fieldset{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0}
-legend{position:absolute;clip-path:inset(50%)}
-fieldset label{position:relative;display:flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font-weight:600;font-size:16px;cursor:pointer}
-fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
-fieldset label:has(:checked){border-color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal);color:var(--teal)}
-.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.side{display:flex;flex-direction:column;padding:16px 20px}
-.side+.side{background:var(--tint)}
-.side>label{font-weight:600;color:var(--soft)}
-textarea{flex:1;width:100%;min-height:min(38vh,320px);margin:8px 0;padding:0;border:0;outline:0;resize:vertical;background:none;color:inherit;font:400 20px/1.55 "Onest",system-ui,sans-serif}
-textarea::placeholder{color:var(--soft);opacity:1}
-.side:has(textarea:focus-visible){box-shadow:inset 0 0 0 2px var(--teal)}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.row small{margin-left:auto;font-size:14px;color:var(--soft)}
-button,.file{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;background:none;color:inherit;font:600 16px "Onest",system-ui,sans-serif;cursor:pointer}
-.main{border-color:var(--act);background:var(--act);color:var(--on)}
-button:hover:not(:disabled,.main,[role=tab]),.file:hover{border-color:var(--teal)}
-button:disabled{opacity:.45;cursor:default}
-.file input{position:absolute;width:1px;height:1px;opacity:0}
-button:focus-visible,.file:focus-within,fieldset label:has(:focus-visible),a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-nav a:focus-visible{outline-color:#fff}
-
-#office{display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:min(56vh,440px);padding:20px}
-#drop{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px 20px;border:2px dashed var(--teal);border-radius:14px;background:var(--tint);text-align:center;cursor:pointer;transition:background .15s}
-#drop:hover,.over #drop{background:light-dark(#d9eeee,#123335)}
-.over #drop{border-style:solid}
-#drop:focus-within:has(:focus-visible){outline:3px solid var(--teal);outline-offset:3px}
-#drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-#drop .big{font-size:clamp(20px,2.6vw,28px);line-height:1.25}
-#drop .main{display:inline-flex;align-items:center;min-height:54px;margin:8px 0 4px;padding:0 30px;border-radius:12px;font-weight:600;font-size:18px}
-#drop small{max-width:46ch;font-size:15px;color:var(--soft)}
-.kinds{display:flex;justify-content:center;margin-bottom:10px}
-.kind{display:grid;place-items:end center;flex:none;width:62px;height:76px;padding-bottom:9px;border-radius:8px 22px 8px 8px;color:#fff;font-weight:800;font-size:15px;background:var(--c)}
-.kinds .kind{margin-inline:1px;box-shadow:0 0 0 3px var(--tint);transition:transform .2s}
-.kinds .kind:nth-child(1){transform:rotate(-9deg) translateY(5px)}.kinds .kind:nth-child(2){transform:rotate(-3deg)}.kinds .kind:nth-child(3){transform:rotate(3deg)}.kinds .kind:nth-child(4){transform:rotate(9deg) translateY(5px)}
-#drop:hover .kind,.over .kind{transform:translateY(-6px)}
-.touch{display:none}
-@media(hover:none){.touch{display:inline}.mouse{display:none}}
-#picked{display:grid;gap:20px;width:100%;max-width:620px;margin-inline:auto}
-.doc{display:flex;align-items:center;gap:16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--tint)}
-.doc div{flex:1}
-.doc b{display:block;overflow-wrap:anywhere;font-size:18px;line-height:1.3}
-.doc small{font-size:15px;color:var(--soft)}
-.wide{width:100%;min-height:56px;border-radius:12px;font-size:18px}
-#bar{height:6px;border-radius:3px;overflow:hidden;background:var(--line)}
-#bar::before{content:"";display:block;width:35%;height:100%;border-radius:3px;background:var(--teal);animation:run 1.1s ease-in-out infinite alternate}
-@keyframes run{to{transform:translateX(186%)}}
-#office-status{margin:0;max-width:620px;align-self:center;text-align:center;overflow-wrap:anywhere}
-#office-status:empty{display:none}
-#office-status.good{padding:12px 16px;border-radius:12px;background:light-dark(#dff1ee,#123335)}
-#office-status.bad{padding:12px 16px;border-radius:12px;background:light-dark(#fbdfe4,#4d1626)}
-.note{margin:14px 0 0;color:var(--soft);font-size:16px}
-
-.sec{padding-block:clamp(44px,6vw,80px)}
-.letters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:16px;overflow:hidden}
-.letters div{padding:22px 20px 18px;color:#fff;background:var(--c)}
-.letters .big{display:flex;align-items:baseline;gap:.3em;font-size:clamp(40px,6.4vw,84px)}
-.letters .big s{font-size:.42em;text-decoration:none;opacity:.85}
-.letters p{margin:10px 0 0;font-size:18px}
-.lead{max-width:68ch;margin:20px 0 0}
-.tint{background:var(--tint)}
-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:0}
-dl div{padding:16px 0;border-top:1px solid var(--line)}
-dt{font-weight:800;font-size:19px}dd{margin:4px 0 0}
-details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding-block:12px;line-height:1.35;font-weight:600;font-size:18px;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:600 24px Unbounded,sans-serif;color:var(--act)}
-details[open] summary::after{content:"–"}
-details p{max-width:70ch;margin:0 0 20px}
-footer{background:var(--band);color:#fff;padding-block:28px}
-footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
-footer p{margin:0}footer a{font-weight:600}
-
-@media(max-width:760px){
-header{padding-bottom:96px}header canvas{inset:auto 0 0;width:100%;height:150px}
-header h1,header p{max-width:none}header p{margin-bottom:84px;font-size:17px}
-.top{padding:12px}[role=tablist]{width:100%}[role=tab]{flex:1}
-fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}fieldset label{justify-content:center;padding:0 6px;text-align:center;line-height:1.2}
-.panels,dl{grid-template-columns:minmax(0,1fr)}.side{padding:14px 16px}
-textarea{min-height:22vh;font-size:18px}#office{min-height:0;padding:12px}#drop{padding:22px 14px}.doc{gap:12px;padding:12px}
-.letters{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kinds .kind,#drop{transition:none}#bar::before{width:100%;animation:none}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
@@ -210,11 +99,12 @@ textarea{min-height:22vh;font-size:18px}#office{min-height:0;padding:12px}#drop{
 <div><dt>PowerPoint</dt><dd>Slaydlar, jadvallar, diagrammalar va ma’ruzachi izohlari o‘giriladi.</dd></div>
 <div><dt>PDF</dt><dd>Faqat matni olinadi va yangi Word fayl bo‘lib saqlanadi. Rasm va joylashuv ko‘chmaydi.</dd></div>
 </dl>
+<p class="links"><a href="eski-shrift/">Eski shriftdagi kitobni tiklash</a><a href="excel/">Excel faylni kirillga o‘girish</a></p>
 </div></section>
 
 <section class="sec in" id="savollar">
 <h2>Savollar</h2>
-<details><summary>Kitobim o‘rniga «Øàõìàò» kabi belgilar chiqyapti</summary><p>Bunday matn eski o‘zbek shriftlarida terilgan. Sayt uni taniydi, avval oddiy kirillga tiklaydi, keyin o‘giradi. Boshqa eski shriftlarda ayrim harflar xato chiqishi mumkin.</p></details>
+<details><summary>Kitobim o‘rniga «Øàõìàò» kabi belgilar chiqyapti</summary><p>Bunday matn eski o‘zbek shriftlarida terilgan. Sayt uni taniydi, avval oddiy kirillga tiklaydi, keyin o‘giradi. Boshqa eski shriftlarda ayrim harflar xato chiqishi mumkin. <a href="eski-shrift/">Batafsil qo‘llanma</a></p></details>
 <details><summary>Natijani tekshirish kerakmi?</summary><p>Ha, muhim hujjatni o‘qib chiqing. Ro‘yxatda yo‘q o‘zlashma so‘zlarda ц, ь va ъ tushib qolishi mumkin, ruscha va inglizcha so‘zlar ham o‘giriladi.</p></details>
 <details><summary>Is’hoq so‘zida tutuq belgisi nega qoldi?</summary><p>Qonun faqat harflarni belgilagan, yangi alifboning batafsil imlo qoidalari hali e’lon qilinmagan. Qoidalar chiqqach, sayt ham moslanadi.</p></details>
 <details><summary>Qaysi fayllar ochilmaydi?</summary><p>Eski .doc, .xls va .ppt hamda parol bilan himoyalangan fayllar. Eskisini avval .docx, .xlsx yoki .pptx qilib saqlang. Skanerlangan sahifadan matn olinmaydi.</p></details>
@@ -229,6 +119,7 @@ textarea{min-height:22vh;font-size:18px}#office{min-height:0;padding:12px}#drop{
 <script src="encoding.js"></script>
 <script src="office.js"></script>
 <script src="pdf.js"></script>
+<script src="adras.js"></script>
 <script>
 {
   const $ = (id) => document.getElementById(id);
@@ -289,6 +180,11 @@ textarea{min-height:22vh;font-size:18px}#office{min-height:0;padding:12px}#drop{
   const savedMode = saved && $("mode-" + saved.mode);
   if (savedMode) savedMode.checked = true;
   if (saved?.tab === "files") openTab("files");
+  // Guides link here with ?to=cyrillic&tab=files.
+  const asked = new URLSearchParams(location.search);
+  const askedMode = NAMES[asked.get("to")] && $("mode-" + asked.get("to"));
+  if (askedMode) askedMode.checked = true;
+  if (asked.get("tab") === "files") openTab("files");
 
   source.addEventListener("input", update);
   document.querySelector("fieldset").addEventListener("change", update);
@@ -428,41 +324,6 @@ textarea{min-height:22vh;font-size:18px}#office{min-height:0;padding:12px}#drop{
   });
   showFile();
   update();
-
-  // Adras: every thread is dyed before weaving, so the edges of the pattern are
-  // feathered. Each thread is drawn on its own, shifted a little up or down.
-  const cloth = $("cloth");
-  const LAYERS = [["#f6bd2c", 1], ["#1d1420", 0.86], ["#fff6ea", 0.72], ["#0b7f84", 0.6], ["#fff6ea", 0.4], ["#d3164a", 0.3], ["#f6bd2c", 0.1]];
-  const draw = () => {
-    const { clientWidth: width, clientHeight: height } = cloth;
-    const scale = Math.min(devicePixelRatio || 1, 2);
-    cloth.width = width * scale;
-    cloth.height = height * scale;
-    const pen = cloth.getContext("2d");
-    pen.scale(scale, scale);
-    let seed = 7;
-    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const tile = Math.max(150, Math.min(230, width / 2.4)), tall = tile * 1.5, thread = 2.5;
-    pen.fillStyle = "#8f0d30";
-    pen.fillRect(0, 0, width, height);
-    for (let x = 0; x < width; x += thread) {
-      const column = Math.floor(x / tile);
-      const across = Math.abs((x / tile - column) * 2 - 1); // 0 in the middle of a motif, 1 at its edge
-      const shift = (random() - 0.5) * 16 + (Math.floor(x / 10) % 2) * 7;
-      for (let y = (column % 2 ? 0 : -tall / 2); y < height + tall; y += tall) {
-        for (const [color, size] of LAYERS) {
-          if (across >= size) continue;
-          const half = (tall / 2) * size * (1 - (across / size) ** 1.5) * 0.96;
-          pen.fillStyle = color;
-          pen.fillRect(x, y - half + shift + random() * 5, thread, half * 2 - random() * 5);
-        }
-      }
-      pen.fillStyle = x % 5 ? "#0000000d" : "#ffffff14";
-      pen.fillRect(x, 0, 1, height);
-    }
-  };
-  const resized = new ResizeObserver(draw);
-  resized.observe(cloth);
 }
 </script>
 </body>

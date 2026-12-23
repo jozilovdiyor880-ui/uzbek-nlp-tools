@@ -15,6 +15,12 @@ A lightweight, dependency-free Python library for Uzbek text normalization, apos
 Requires Python 3.10 or newer.
 
 ```bash
+pip install uzbek-nlp-tools
+```
+
+To install the latest development version instead:
+
+```bash
 pip install git+https://github.com/jozilovdiyor880-ui/uzbek-nlp-tools.git
 ```
 
@@ -55,7 +61,7 @@ The commands are `cyrillic`, `latin`, `clean` and `detect`.
 ## Limitations
 
 Some loanwords lose information in the Latin script (`sirk` is `цирк`, `obyekt`
-is `объект`). Common ones are listed in [uzbek_loanwords.py](uzbek_loanwords.py)
+is `объект`). Common ones are listed in [uzbek_loanwords.py](https://github.com/jozilovdiyor880-ui/uzbek-nlp-tools/blob/main/uzbek_loanwords.py)
 and are converted correctly, also with suffixes: `aprelda` becomes `апрелда`.
 
 Loanwords missing from that list follow the general rules, so `ц`, `ь` and `ъ`
@@ -71,6 +77,13 @@ python -m unittest discover -p "test_*.py"
 
 The same tests run automatically on GitHub Actions for every push and pull request to `main`.
 
+## Releasing a new version
+
+1. Update `__version__` in `uzbek_nlp.py` and merge it to `main`.
+2. Publish a GitHub release whose tag is the version with a `v`, e.g. `v0.3.0`.
+
+GitHub Actions then tests the package and uploads it to PyPI.
+
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License. See [LICENSE](https://github.com/jozilovdiyor880-ui/uzbek-nlp-tools/blob/main/LICENSE) for details.

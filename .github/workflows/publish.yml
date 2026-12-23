@@ -1,0 +1,53 @@
+name: Publish to PyPI
+
+# Runs when a GitHub release is published. PyPI trusts this workflow directly
+# (Trusted Publishing), so no password or token is stored in the repository.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
+      with:
+        python-version: "3.14"
+    - name: Check that the release tag matches the package version
+      env:
+        TAG: ${{ github.event.release.tag_name }}
+      run: |
+        version="$(python -c 'import uzbek_nlp; print(uzbek_nlp.__version__)')"
+        if [ "$TAG" != "v$version" ]; then
+          echo "::error::Release tag is $TAG, but the package version is $version"
+          exit 1
+        fi
+    - name: Run unit tests
+      run: python -m unittest discover -p "test_*.py"
+    - name: Build and check the package
+      run: |
+        pip install build twine
+        python -m build
+        twine check --strict dist/*
+    - uses: actions/upload-artifact@v7
+      with:
+        name: dist
+        path: dist/
+        if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+    - uses: actions/download-artifact@v8
+      with:
+        name: dist
+        path: dist/
+    - uses: pypa/gh-action-pypi-publish@release/v1

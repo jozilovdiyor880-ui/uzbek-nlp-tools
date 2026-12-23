@@ -58,6 +58,13 @@ uzbek-nlp latin < kirill.txt > lotin.txt
 
 The commands are `cyrillic`, `latin`, `clean` and `detect`.
 
+## Web page
+
+The [docs](https://github.com/jozilovdiyor880-ui/uzbek-nlp-tools/tree/main/docs)
+folder holds a converter that runs entirely in the browser: open
+`docs/index.html`. Its rules mirror the Python code, and `test_web.py` checks
+that both give the same results (this test needs Node.js).
+
 ## Limitations
 
 Some loanwords lose information in the Latin script (`sirk` is `цирк`, `obyekt`
@@ -65,7 +72,8 @@ is `объект`). Common ones are listed in [uzbek_loanwords.py](https://githu
 and are converted correctly, also with suffixes: `aprelda` becomes `апрелда`.
 
 Loanwords missing from that list follow the general rules, so `ц`, `ь` and `ъ`
-may be lost. To add a word, add one line with its Latin and Cyrillic spelling.
+may be lost. To add a word, add one line with its Latin and Cyrillic
+spelling, then run `python build_web.py` to update the web page.
 
 ## Running tests
 

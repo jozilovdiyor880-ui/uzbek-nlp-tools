@@ -5,7 +5,7 @@ import sys
 
 from uzbek_loanwords import SHORT_WORDS, STEMS
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 # Every character people type for the letters o‘/g‘ and for tutuq belgisi.
 APOSTROPHES = "'`´‘’ʻʼ"
@@ -39,12 +39,16 @@ CYRILLIC_TO_LATIN = {
 }
 _CYRILLIC_VOWELS = "аеёиоуўыэюя"
 
+# Without ASCII, "i" would also match the Turkish İ, which is not in the tables.
+_LATIN_FLAGS = re.IGNORECASE | re.ASCII
+
 # The first alternative keeps yo‘l as y + o‘ + l instead of yo + l.
 _LATIN_TOKEN = re.compile(
     f"y(?=o{_LETTER_MARK})|"
     + "|".join(sorted(LATIN_TO_CYRILLIC, key=len, reverse=True)),
-    re.IGNORECASE,
+    _LATIN_FLAGS,
 )
+
 
 def _any_of(words):
     return "|".join(sorted(words, key=len, reverse=True))
@@ -59,14 +63,14 @@ _LATIN_CHAR = f"[a-z{_LETTER_MARK}{_TUTUQ}]"
 _LOANWORD = re.compile(
     f"(?<!{_LATIN_CHAR})(?:{_any_of(STEMS)}|"
     f"(?:{_any_of(SHORT_WORDS)})(?={_SUFFIX}{{0,5}}(?!{_LATIN_CHAR})))",
-    re.IGNORECASE,
+    _LATIN_FLAGS,
 )
 # After these letters the Latin "e" is written "е", not "э".
-_CONSONANT = "[b-df-hj-np-tv-zбвгджзйклмнпрстфхцчшщғқҳ]"
-_LATIN_E = re.compile(f"(?<!{_CONSONANT})e", re.IGNORECASE)
+_CONSONANTS = "bcdfghjklmnpqrstvwxyzбвгджзйклмнпрстфхцчшщғқҳ"
+_LATIN_E = re.compile(f"(?<![{_CONSONANTS}{_CONSONANTS.upper()}])[eE]")
 
 _CYRILLIC_LETTER = re.compile("[" + "".join(CYRILLIC_TO_LATIN) + "]", re.IGNORECASE)
-_LATIN_LETTER = re.compile("[a-z]", re.IGNORECASE)
+_LATIN_LETTER = re.compile("[a-zA-Z]")
 
 
 def _mark_apostrophes(text: str) -> str:
@@ -134,7 +138,7 @@ def to_cyrillic(text: str) -> str:
     text = _mark_apostrophes(text)
     text = _LOANWORD.sub(_convert_loanword, text)
     # In Is’hoq the apostrophe only shows that s and h are separate letters.
-    text = re.sub(f"(s){_TUTUQ}(h)", "\\1\ue002\\2", text, flags=re.IGNORECASE)
+    text = re.sub(f"(s){_TUTUQ}(h)", "\\1\ue002\\2", text, flags=_LATIN_FLAGS)
     # E is written Э at the start of a word and after a vowel: ertaga, poema.
     text = _LATIN_E.sub(lambda m: "Э" if m.group() == "E" else "э", text)
 

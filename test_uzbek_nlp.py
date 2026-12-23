@@ -138,6 +138,10 @@ class TestUzbekNLP(unittest.TestCase):
             "Salom": "latin", "Салом": "cyrillic", "Salom дунё": "mixed", "123!": "unknown",
         })
 
+    def test_foreign_letters_do_not_crash(self):
+        self.assertEqual(to_cyrillic("İstanbul"), "İстанбул")
+        self.assertEqual(to_cyrillic("ıſ\u212a"), "ıſ\u212a")
+
     def test_empty_text(self):
         for function in (normalize_apostrophes, to_cyrillic, to_latin, clean_text):
             self.assertEqual(function(""), "")

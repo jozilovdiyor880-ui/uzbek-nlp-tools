@@ -11,6 +11,7 @@ from uzbek_nlp import (
     normalize_apostrophes,
     to_cyrillic,
     to_latin,
+    to_new_latin,
 )
 
 class TestUzbekNLP(unittest.TestCase):
@@ -137,6 +138,33 @@ class TestUzbekNLP(unittest.TestCase):
         self.check(detect_script, {
             "Salom": "latin", "Салом": "cyrillic", "Salom дунё": "mixed", "123!": "unknown",
         })
+
+    NEW_ALPHABET = {
+        # new: (1995 Latin, Cyrillic)
+        "Özbekiston": ("O‘zbekiston", "Ўзбекистон"),
+        "toğ yöli": ("tog‘ yo‘li", "тоғ йўли"),
+        "Şahar çiroyli": ("Shahar chiroyli", "Шаҳар чиройли"),
+        "ŞAHAR": ("SHAHAR", "ШАҲАР"),
+        "ma’no": ("ma’no", "маъно"),
+        "Is’hoq": ("Is’hoq", "Исҳоқ"),
+        "yangi": ("yangi", "янги"),
+        "şprits": ("shprits", "шприц"),
+        "ŞPRITS": ("SHPRITS", "ШПРИЦ"),
+        "'toğ'": ("'tog‘'", "'тоғ'"),
+    }
+
+    def test_new_alphabet(self):
+        for new, (latin, cyrillic) in self.NEW_ALPHABET.items():
+            with self.subTest(new=new):
+                self.assertEqual(to_new_latin(latin), new)
+                self.assertEqual(to_new_latin(cyrillic), new)
+                self.assertEqual(to_new_latin(new), new)
+                self.assertEqual(to_latin(new), latin)
+                self.assertEqual(to_cyrillic(new), cyrillic)
+
+    def test_new_alphabet_other_encodings(self):
+        self.assertEqual(to_latin("o\u0308 g\u0306 s\u0327 c\u0327 ș"), "o‘ g‘ sh ch sh")
+        self.assertEqual(to_new_latin("O'zbek, g`isht"), "Özbek, ğişt")
 
     def test_foreign_letters_do_not_crash(self):
         self.assertEqual(to_cyrillic("İstanbul"), "İстанбул")

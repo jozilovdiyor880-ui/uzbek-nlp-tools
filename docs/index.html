@@ -2,9 +2,9 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<title>Lotin–kirill o‘girgich</title>
-<meta name="claude:search" content="Uzbek Latin to Cyrillic and Cyrillic to Latin converter. Type or paste text, or open a .txt file, and the converted text appears at once, ready to copy. Turquoise page with two large text panels. Also called an Uzbek transliterator or alphabet converter.">
-<meta name="description" content="O‘zbekcha matnni lotindan kirillga va kirilldan lotinga bir zumda o‘giring.">
+<title>O‘zbek alifbosi o‘girgichi</title>
+<meta name="claude:search" content="Uzbek Latin to Cyrillic converter in both directions, including the new Latin alphabet with ö, ğ, ş and ç. Type or paste text, or open a .txt file, and the converted text appears at once, ready to copy. Turquoise page with two large text panels. Also called an Uzbek transliterator or alphabet converter.">
+<meta name="description" content="O‘zbekcha matnni yangi alifboga, kirillga va amaldagi lotinga bir zumda o‘giring.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap">
 <style>
@@ -40,12 +40,12 @@ footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
 </head>
 <body>
 <main>
-<h1>Lotin–kirill o‘girgich</h1>
+<h1>O‘zbek alifbosi o‘girgichi</h1>
 <fieldset>
-<legend>Yo‘nalish</legend>
-<label><input type="radio" name="mode" id="mode-auto" value="auto" checked>Avtomatik</label>
-<label><input type="radio" name="mode" id="mode-cyrillic" value="cyrillic">Lotin → Кирилл</label>
-<label><input type="radio" name="mode" id="mode-latin" value="latin">Кирилл → Lotin</label>
+<legend>Qaysi alifboga o‘girilsin</legend>
+<label><input type="radio" name="mode" id="mode-new" value="new" checked>Yangi alifbo (ö ğ ş ç)</label>
+<label><input type="radio" name="mode" id="mode-cyrillic" value="cyrillic">Кирилл</label>
+<label><input type="radio" name="mode" id="mode-latin" value="latin">Amaldagi lotin</label>
 <label><input type="radio" name="mode" id="mode-marks" value="marks">Faqat apostroflar</label>
 </fieldset>
 <div class="panels">
@@ -63,6 +63,7 @@ footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
 </main>
 <footer>
 <p>Matn brauzeringizning o‘zida o‘giriladi va hech qayerga yuborilmaydi.</p>
+<p>Yangi alifbo 2026-yil 21-oktabrdagi <a href="https://lex.uz/docs/8548754">O‘RQ-1184-son qonun</a> bilan belgilangan. Uning batafsil imlo qoidalari hali e’lon qilinmagan, shuning uchun Is’hoq kabi so‘zlarda tutuq belgisi saqlanadi.</p>
 <p>Ro‘yxatda yo‘q o‘zlashma so‘zlarda ц, ь va ъ harflari tushib qolishi mumkin, muhim matnni tekshirib chiqing.</p>
 <p>Python kutubxonasi: <a href="https://pypi.org/project/uzbek-nlp-tools/">uzbek-nlp-tools</a>. Kodi <a href="https://github.com/jozilovdiyor880-ui/uzbek-nlp-tools">GitHub’da</a>.</p>
 </footer>
@@ -73,24 +74,26 @@ footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
   const $ = (id) => document.getElementById(id);
   const source = $("source"), result = $("result"), status = $("status");
   const KEY = "uzbek-nlp-web";
-  const SAMPLE = "Assalomu alaykum! O'zbekiston - go'zal yurt.\nErtaga Is'hoq bilan sirkka boramiz.";
-  const NAMES = { cyrillic: ["Lotin", "Кирилл"], latin: ["Кирилл", "Lotin"], marks: ["Matningiz", "Tuzatilgan matn"] };
+  const SAMPLE = "Assalomu alaykum! O'zbekiston - go'zal yurt.\nToshkent shahri chiroyli. Ertaga Is'hoq bilan sirkka boramiz.";
+  const NAMES = { new: "Yangi alifbo", cyrillic: "Кирилл", latin: "Amaldagi lotin", marks: "Tuzatilgan matn" };
+  const convert = {
+    new: UzbekNLP.toNewLatin, cyrillic: UzbekNLP.toCyrillic, latin: UzbekNLP.toLatin, marks: UzbekNLP.normalizeApostrophes,
+  };
   const mode = () => document.querySelector("[name=mode]:checked").value;
 
-  // Automatic: whichever alphabet has more letters is the source.
-  const direction = (text) => {
-    if (mode() !== "auto") return mode();
-    const latin = (text.match(/[a-z]/gi) || []).length;
+  // The alphabet with more letters in the text; ö ğ ş ç mark the new Latin one.
+  const alphabet = (text) => {
+    const latin = (text.match(/[a-zöğşç]/gi) || []).length;
     const cyrillic = (text.match(/[а-яёўқғҳ]/gi) || []).length;
-    return cyrillic > latin ? "latin" : "cyrillic";
+    if (cyrillic > latin) return "cyrillic";
+    return /[öğşç]/i.test(text) ? "new" : "latin";
   };
-  const convert = { cyrillic: UzbekNLP.toCyrillic, latin: UzbekNLP.toLatin, marks: UzbekNLP.normalizeApostrophes };
 
   const update = () => {
     const text = source.value;
-    const to = direction(text);
-    result.value = convert[to](text);
-    [$("source-label").textContent, $("result-label").textContent] = NAMES[to];
+    result.value = convert[mode()](text);
+    $("source-label").textContent = text.trim() ? NAMES[alphabet(text)] : "Matningiz";
+    $("result-label").textContent = NAMES[mode()];
     $("count").textContent = `${(text.match(/\S+/g) || []).length} so‘z, ${text.length} belgi`;
     status.textContent = "";
     try { localStorage.setItem(KEY, JSON.stringify({ text, mode: mode() })); } catch {}
@@ -106,9 +109,9 @@ footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
   document.querySelector("fieldset").addEventListener("change", update);
   $("clear").addEventListener("click", () => { source.value = ""; update(); source.focus(); });
   $("swap").addEventListener("click", () => {
-    const to = direction(source.value);
+    const from = alphabet(source.value);
     source.value = result.value;
-    if (mode() === "cyrillic" || mode() === "latin") $(to === "latin" ? "mode-cyrillic" : "mode-latin").checked = true;
+    if (mode() !== "marks") $("mode-" + from).checked = true;
     update();
   });
   $("copy").addEventListener("click", async () => {

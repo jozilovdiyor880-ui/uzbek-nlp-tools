@@ -1,11 +1,15 @@
-"""Lightweight tools for Uzbek text: apostrophes, cleaning, Latin <-> Cyrillic."""
+"""Lightweight tools for Uzbek text: apostrophes, cleaning, alphabet conversion.
+
+Three alphabets are supported: Cyrillic, the 1995 Latin one (o‘ g‘ sh ch) and the
+new Latin one (ö ğ ş ç) set by law O‘RQ-1184 of 21 October 2026.
+"""
 import argparse
 import re
 import sys
 
 from uzbek_loanwords import SHORT_WORDS, STEMS
 
-__version__ = "0.3.1"
+__version__ = "0.4.0"
 
 # Every character people type for the letters o‘/g‘ and for tutuq belgisi.
 APOSTROPHES = "'`´‘’ʻʼ"
@@ -39,6 +43,15 @@ CYRILLIC_TO_LATIN = {
 }
 _CYRILLIC_VOWELS = "аеёиоуўыэюя"
 
+NEW_LATIN_TO_LATIN = {"ö": "o‘", "ğ": "g‘", "ş": "sh", "ç": "ch"}
+_LATIN_TO_NEW = {"o" + _LETTER_MARK: "ö", "g" + _LETTER_MARK: "ğ", "sh": "ş", "ch": "ç"}
+# Other ways of encoding the new letters: a combining sign, or ș with a comma.
+_NEW_LETTER_VARIANTS = {
+    "o\u0308": "ö", "O\u0308": "Ö", "g\u0306": "ğ", "G\u0306": "Ğ",
+    "s\u0327": "ş", "S\u0327": "Ş", "c\u0327": "ç", "C\u0327": "Ç",
+    "ș": "ş", "Ș": "Ş",
+}
+
 # Without ASCII, "i" would also match the Turkish İ, which is not in the tables.
 _LATIN_FLAGS = re.IGNORECASE | re.ASCII
 
@@ -70,11 +83,16 @@ _CONSONANTS = "bcdfghjklmnpqrstvwxyzбвгджзйклмнпрстфхцчшщғ
 _LATIN_E = re.compile(f"(?<![{_CONSONANTS}{_CONSONANTS.upper()}])[eE]")
 
 _CYRILLIC_LETTER = re.compile("[" + "".join(CYRILLIC_TO_LATIN) + "]", re.IGNORECASE)
-_LATIN_LETTER = re.compile("[a-zA-Z]")
+_LATIN_LETTER = re.compile("[a-zA-ZöğşçÖĞŞÇ]")
+_NEW_LETTER = re.compile("[öğşçÖĞŞÇ]")
+_OLD_LETTER = re.compile("|".join(_LATIN_TO_NEW), _LATIN_FLAGS)
 
 
 def _mark_apostrophes(text: str) -> str:
     """Replaces Uzbek apostrophes with placeholders, leaving quotes untouched."""
+
+    for variant, letter in _NEW_LETTER_VARIANTS.items():
+        text = text.replace(variant, letter)
 
     def is_latin(i):
         return 0 <= i < len(text) and _LATIN_LETTER.match(text[i]) is not None
@@ -84,6 +102,8 @@ def _mark_apostrophes(text: str) -> str:
 
     def closes_later(i):
         """Is there another word-final apostrophe on this line?"""
+        if text[i + 1 : i + 2] and text[i + 1] in APOSTROPHES:
+            return True  # 'tog‘'
         for j in range(i + 1, len(text)):
             if text[j] == "\n":
                 return False
@@ -115,12 +135,36 @@ def _mark_apostrophes(text: str) -> str:
     return "".join(result)
 
 
+def _unmark(text: str) -> str:
+    return text.replace(_LETTER_MARK, "‘").replace(_TUTUQ, "’")
+
+
+def _match_case(latin: str, text: str, i: int) -> str:
+    """Gives the spelling of the letter text[i] the case of that letter."""
+    before, after = text[max(i - 1, 0) : i], text[i + 1 : i + 2]
+    if not text[i].isupper():
+        return latin
+    if after.isupper() or (not after.isalpha() and before.isupper()):
+        return latin.upper()  # ШАҲАР -> SHAHAR
+    return latin.capitalize()  # Шаҳар -> Shahar
+
+
+def _expand_new_letters(text: str) -> str:
+    """Replaces ö ğ ş ç with o‘ g‘ sh ch, using the placeholder for ‘."""
+
+    def convert(match):
+        latin = NEW_LATIN_TO_LATIN[match.group().lower()]
+        return _match_case(latin.replace("‘", _LETTER_MARK), text, match.start())
+
+    return _NEW_LETTER.sub(convert, text)
+
+
 def normalize_apostrophes(text: str) -> str:
     """Standardizes Uzbek apostrophes (o‘, g‘, tutuq belgisi ’).
 
     Single quotation marks around words are left as they are.
     """
-    return _mark_apostrophes(text).replace(_LETTER_MARK, "‘").replace(_TUTUQ, "’")
+    return _unmark(_mark_apostrophes(text))
 
 
 def _convert_loanword(match):
@@ -134,8 +178,8 @@ def _convert_loanword(match):
 
 
 def to_cyrillic(text: str) -> str:
-    """Converts Uzbek Latin text to Cyrillic script."""
-    text = _mark_apostrophes(text)
+    """Converts Uzbek Latin text, in the 1995 or the new alphabet, to Cyrillic."""
+    text = _expand_new_letters(_mark_apostrophes(text))
     text = _LOANWORD.sub(_convert_loanword, text)
     # In Is’hoq the apostrophe only shows that s and h are separate letters.
     text = re.sub(f"(s){_TUTUQ}(h)", "\\1\ue002\\2", text, flags=_LATIN_FLAGS)
@@ -150,18 +194,16 @@ def to_cyrillic(text: str) -> str:
     return _LATIN_TOKEN.sub(convert, text).replace("\ue002", "")
 
 
-def to_latin(text: str) -> str:
-    """Converts Uzbek Cyrillic text to Latin script."""
+def _cyrillic_to_latin(text: str) -> str:
+    """Converts Cyrillic letters, using the placeholders for apostrophes."""
 
     def char_at(i):
         return text[i] if 0 <= i < len(text) else ""
 
     def convert(match):
         i = match.start()
-        char = match.group()
-        letter = char.lower()
-        before, after = char_at(i - 1), char_at(i + 1)
-        prev, following = before.lower(), after.lower()
+        letter = match.group().lower()
+        prev, following = char_at(i - 1).lower(), char_at(i + 1).lower()
         latin = CYRILLIC_TO_LATIN[letter]
 
         if letter == "е" and (
@@ -180,15 +222,32 @@ def to_latin(text: str) -> str:
             if prev not in _CYRILLIC_VOWELS:
                 latin = ""  # объект -> obyekt, but маъюс -> ma’yus
         elif letter == "ҳ" and prev == "с":
-            latin = "’h"  # Исҳоқ -> Is’hoq, so that it is not read as "sh"
+            latin = _TUTUQ + "h"  # Исҳоқ -> Is’hoq, so that it is not read as "sh"
 
-        if not char.isupper():
-            return latin
-        if after.isupper() or (not after.isalpha() and before.isupper()):
-            return latin.upper()  # ШАҲАР -> SHAHAR
-        return latin.capitalize()  # Шаҳар -> Shahar
+        latin = latin.replace("‘", _LETTER_MARK).replace("’", _TUTUQ)
+        return _match_case(latin, text, i)
 
     return _CYRILLIC_LETTER.sub(convert, text)
+
+
+def to_latin(text: str) -> str:
+    """Converts Cyrillic or new-alphabet text to the 1995 Latin alphabet."""
+    return _unmark(_cyrillic_to_latin(_expand_new_letters(_mark_apostrophes(text))))
+
+
+def to_new_latin(text: str) -> str:
+    """Converts Cyrillic or 1995 Latin text to the new Latin alphabet (ö ğ ş ç).
+
+    The apostrophe in words such as Is’hoq is kept: the law lists the letters,
+    but the spelling rules for the new alphabet have not been published yet.
+    """
+
+    def convert(match):
+        old = match.group()
+        new = _LATIN_TO_NEW[old.lower()]
+        return new.upper() if old[0].isupper() else new
+
+    return _unmark(_OLD_LETTER.sub(convert, _cyrillic_to_latin(_mark_apostrophes(text))))
 
 
 def detect_script(text: str) -> str:
@@ -208,10 +267,11 @@ def clean_text(text: str) -> str:
 
 
 def main(argv=None) -> int:
-    """Command line entry point: uzbek-nlp {cyrillic,latin,clean,detect} [text]."""
+    """Command line entry point: uzbek-nlp {cyrillic,latin,new-latin,clean,detect} [text]."""
     commands = {
         "cyrillic": to_cyrillic,
         "latin": to_latin,
+        "new-latin": to_new_latin,
         "clean": clean_text,
         "detect": detect_script,
     }

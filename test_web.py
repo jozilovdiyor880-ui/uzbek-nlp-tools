@@ -14,6 +14,7 @@ FUNCTIONS = {
     "normalizeApostrophes": uzbek_nlp.normalize_apostrophes,
     "toCyrillic": uzbek_nlp.to_cyrillic,
     "toLatin": uzbek_nlp.to_latin,
+    "toNewLatin": uzbek_nlp.to_new_latin,
     "detectScript": uzbek_nlp.detect_script,
 }
 SCRIPT = """
@@ -27,7 +28,7 @@ process.stdout.write(JSON.stringify(results));
 def sample_texts():
     texts = [
         "", "O'zbekiston Respublikasi", "'katta tog' bor'", "'Salom' dedi, ma'no",
-        "Is'hoq YO'L SHAHAR", "ШАҲАР Исҳоқ объект маъюс", "İstanbul ıſ\u212a 😀 ß",
+        "'tog‘' 'tog''", "Is'hoq YO'L SHAHAR", "ШАҲАР Исҳоқ объект маъюс", "İstanbul ıſ\u212a 😀 ß",
     ]
     for latin, cyrillic in {**STEMS, **SHORT_WORDS}.items():
         for suffix in ("", "da", "larimizdan", "a", "ka"):
@@ -35,7 +36,7 @@ def sample_texts():
         texts += [cyrillic, cyrillic.capitalize(), cyrillic.upper()]
     rng = random.Random(1)
     parts = list("abdefghijklmnopqrstuvxyzABEGHOSTYZ'‘’ʻ  \n.5-") + [
-        "sh", "o'", "g'", "yo", "ye", "ts", "tsiya", "s'h", "rol", "sirk",
+        "sh", "o'", "g'", "yo", "ye", "ts", "tsiya", "s'h", "rol", "sirk", "ö", "ğ", "ş", "ç", "Ö", "Ş", "ç", "o\u0308", "s\u0327", "ș",
     ]
     cyrillic_parts = list("абвгдеёжзийклмнопрстуфхцчшщъыьэюяўқғҳАЕЁЖОЦЧШЪЬЯЎҒҲ  .")
     for _ in range(3000):

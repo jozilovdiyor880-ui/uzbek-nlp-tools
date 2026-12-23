@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>O‘zbek alifbosi o‘girgichi</title>
-<meta name="claude:search" content="Uzbek Latin to Cyrillic converter in both directions, including the new Latin alphabet with ö, ğ, ş and ç. Type or paste text, or open a .txt file, and the converted text appears at once, ready to copy. Word .docx files are converted with their formatting kept and saved as a new file. Turquoise page with two large text panels. Also called an Uzbek transliterator or alphabet converter.">
+<meta name="claude:search" content="Uzbek Latin to Cyrillic converter in both directions, including the new Latin alphabet with ö, ğ, ş and ç. Type or paste text, or open a .txt file, and the converted text appears at once, ready to copy. Word, Excel and PowerPoint files (.docx, .xlsx, .pptx) are converted with their formatting kept and saved as a new file; text from a PDF is saved as a Word file. Turquoise page with two large text panels. Also called an Uzbek transliterator or alphabet converter.">
 <meta name="description" content="O‘zbekcha matnni yangi alifboga, kirillga va amaldagi lotinga bir zumda o‘giring.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&display=swap">
@@ -34,9 +34,9 @@ button,.file{display:inline-flex;align-items:center;min-height:44px;padding:0 16
 .file input{position:absolute;width:1px;height:1px;opacity:0}
 button:focus-visible,.file:focus-within,fieldset label:focus-within,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 fieldset label:has(:focus-visible){outline-color:#fff}fieldset label:focus-within:not(:has(:focus-visible)){outline:0}
-#word{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:16px;padding:20px;border-radius:14px;background:var(--panel);color:var(--ink)}
-#word.over{box-shadow:inset 0 0 0 3px var(--red)}
-#word div{flex:1 1 300px}#word .row{flex:none;max-width:100%}#word h2{margin:0 0 4px;font-size:22px;line-height:1.2}#word p{margin:0;overflow-wrap:anywhere}
+#office{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:16px;padding:20px;border-radius:14px;background:var(--panel);color:var(--ink)}
+#office.over{box-shadow:inset 0 0 0 3px var(--red)}
+#office div{flex:1 1 300px}#office .row{flex:none;max-width:100%}#office h2{margin:0 0 4px;font-size:22px;line-height:1.2}#office p{margin:0;overflow-wrap:anywhere}
 button:disabled{opacity:.5;cursor:default}
 footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
 @media(max-width:640px){.panels{grid-template-columns:minmax(0,1fr)}section{padding:14px 16px}section+section{border-left:0;border-top:2px solid var(--line)}textarea{min-height:24vh;font-size:18px}}
@@ -64,9 +64,9 @@ footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
 <div class="row"><button id="copy" class="main" type="button">Nusxa olish</button><button id="swap" type="button">Teskari o‘girish</button><small id="status" role="status"></small></div>
 </section>
 </div>
-<section id="word" aria-labelledby="word-title">
-<div><h2 id="word-title">Word hujjatini o‘girish</h2><p id="word-status" role="status">.docx faylni tanlang yoki shu yerga tashlang. Shrift, jadval va rasmlar saqlanadi.</p></div>
-<div class="row"><label class="file">Word fayl tanlash<input type="file" id="word-file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label><button id="word-save" class="main" type="button" disabled>O‘girib yuklab olish</button></div>
+<section id="office" aria-labelledby="office-title">
+<div><h2 id="office-title">Word, Excel, PowerPoint, PDF</h2><p id="office-status" role="status">.docx, .xlsx, .pptx yoki .pdf faylni tanlang yoki shu yerga tashlang. Shrift, jadval va rasmlar saqlanadi. PDF’ning faqat matni olinadi va Word fayl bo‘lib saqlanadi.</p></div>
+<div class="row"><label class="file">Hujjat tanlash<input type="file" id="office-file" accept=".docx,.xlsx,.pptx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation"></label><button id="office-save" class="main" type="button" disabled>O‘girib yuklab olish</button></div>
 </section>
 </main>
 <footer>
@@ -77,7 +77,8 @@ footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
 </footer>
 <script src="loanwords.js"></script>
 <script src="converter.js"></script>
-<script src="docx.js"></script>
+<script src="office.js"></script>
+<script src="pdf.js"></script>
 <script>
 {
   const $ = (id) => document.getElementById(id);
@@ -100,7 +101,7 @@ footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
 
   const update = () => {
     const text = source.value;
-    result.value = UzbekDocx.convertText(text, convert[mode()]);
+    result.value = UzbekOffice.convertText(text, convert[mode()]);
     $("source-label").textContent = text.trim() ? NAMES[alphabet(text)] : "Matningiz";
     $("result-label").textContent = NAMES[mode()];
     $("count").textContent = `${(text.match(/\S+/g) || []).length} so‘z, ${text.length} belgi`;
@@ -136,54 +137,60 @@ footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:600}
     const file = event.target.files[0];
     event.target.value = "";
     if (!file) return;
-    if (/\.docx?$/i.test(file.name)) { chooseWord(file); return; }
+    if (/\.(?:(?:doc|xls|ppt)x?|pdf)$/i.test(file.name)) { chooseOffice(file); return; }
     if (file.size > 2e6) { status.textContent = "Fayl 2 MB dan katta"; return; }
     source.value = await file.text();
     update();
   });
 
-  // Word documents
-  const word = $("word"), wordStatus = $("word-status"), save = $("word-save");
+  // Word, Excel and PowerPoint files
+  const office = $("office"), officeStatus = $("office-status"), save = $("office-save");
   const ENDINGS = { new: "yangi-alifbo", cyrillic: "kirill", latin: "lotin", marks: "tuzatilgan" };
   const ERRORS = {
-    "not-docx": "Bu .docx hujjat emas yoki parol bilan himoyalangan. Eski .doc faylni avval Word’da .docx qilib saqlang.",
+    "not-office": "Bu .docx, .xlsx, .pptx yoki .pdf fayl emas yoki parol bilan himoyalangan. Eski .doc, .xls va .ppt fayllarni avval yangi formatda saqlang.",
     damaged: "Faylni o‘qib bo‘lmadi, u buzilgan bo‘lishi mumkin.",
     "no-text": "Hujjatda matn topilmadi. Rasm yoki skanerlangan sahifadagi yozuv o‘girilmaydi.",
+    "pdf-locked": "PDF parol bilan himoyalangan. Avval parolini olib tashlang.",
+    "same-columns": "Jadvalning ikki ustuni o‘girilgach bir xil nomli bo‘lib qoladi. Birining nomini o‘zgartirib, qayta urining.",
   };
-  let wordFile = null;
+  let officeFile = null;
 
-  const chooseWord = (file) => {
+  const chooseOffice = (file) => {
     const tooBig = file.size > 50e6;
-    wordFile = tooBig ? null : file;
+    officeFile = tooBig ? null : file;
     save.disabled = tooBig;
-    wordStatus.textContent = tooBig ? "Fayl 50 MB dan katta" : `${file.name} tanlandi. Yuqorida alifboni tanlang va yuklab oling.`;
-    word.scrollIntoView({ block: "nearest" });
+    officeStatus.textContent = tooBig ? "Fayl 50 MB dan katta" : `${file.name} tanlandi. Yuqorida alifboni tanlang va yuklab oling.`;
+    office.scrollIntoView({ block: "nearest" });
   };
-  $("word-file").addEventListener("change", (event) => {
-    if (event.target.files[0]) chooseWord(event.target.files[0]);
+  $("office-file").addEventListener("change", (event) => {
+    if (event.target.files[0]) chooseOffice(event.target.files[0]);
     event.target.value = "";
   });
-  word.addEventListener("dragover", (event) => { event.preventDefault(); word.classList.add("over"); });
-  word.addEventListener("dragleave", () => word.classList.remove("over"));
-  word.addEventListener("drop", (event) => {
+  office.addEventListener("dragover", (event) => { event.preventDefault(); office.classList.add("over"); });
+  office.addEventListener("dragleave", () => office.classList.remove("over"));
+  office.addEventListener("drop", (event) => {
     event.preventDefault();
-    word.classList.remove("over");
-    if (event.dataTransfer.files[0]) chooseWord(event.dataTransfer.files[0]);
+    office.classList.remove("over");
+    if (event.dataTransfer.files[0]) chooseOffice(event.dataTransfer.files[0]);
   });
   save.addEventListener("click", async () => {
-    const file = wordFile, to = mode();
+    const file = officeFile, to = mode();
     save.disabled = true;
-    wordStatus.textContent = "O‘girilmoqda…";
+    officeStatus.textContent = "O‘girilmoqda…";
     try {
-      const { blob, count } = await UzbekDocx.convertDocx(await file.arrayBuffer(), convert[to]);
+      const buffer = await file.arrayBuffer();
+      const isPdf = new TextDecoder("latin1").decode(buffer.slice(0, 1024)).includes("%PDF-");
+      const { blob, kind, count, pivot } = await (isPdf ? UzbekPdf.convertPdf : UzbekOffice.convertFile)(buffer, convert[to]);
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
-      link.download = `${file.name.replace(/\.docx$/i, "")}-${ENDINGS[to]}.docx`;
+      link.download = `${file.name.replace(/\.\w+$/, "")}-${ENDINGS[to]}.${kind}`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-      wordStatus.textContent = `Tayyor: ${link.download} (${count} ta paragraf, ${NAMES[to]})`;
+      officeStatus.textContent = `Tayyor: ${link.download} (${count} ta ${kind === "xlsx" ? "matnli katak" : "paragraf"}, ${NAMES[to]}).` +
+        (pivot ? " Faylda pivot jadval bor, uning maydonlarini qayta tekshiring." : "") +
+        (isPdf ? " PDF matni Word faylga ko‘chirildi, joylashuvini tekshirib chiqing." : "");
     } catch (error) {
-      wordStatus.textContent = ERRORS[error.message] || "Faylni o‘girib bo‘lmadi. Brauzeringizni yangilab ko‘ring.";
+      officeStatus.textContent = ERRORS[error.message] || "Faylni o‘girib bo‘lmadi. Brauzeringizni yangilab ko‘ring.";
     }
     save.disabled = false;
   });

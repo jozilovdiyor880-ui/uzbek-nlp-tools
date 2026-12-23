@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Excel faylni lotindan kirillga o‘girish (bepul)</title>
+<meta name="description" content="Excel (.xlsx) jadvalni lotindan kirillga, kirilldan lotinga yoki yangi o‘zbek alifbosiga o‘giring. Formulalar, sonlar va ko‘rinish saqlanadi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://jozilovdiyor880-ui.github.io/uzbek-nlp-tools/excel/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Özbekça tarjimon">
+<meta property="og:title" content="Excel faylni lotindan kirillga o‘girish (bepul)">
+<meta property="og:description" content="Excel (.xlsx) jadvalni lotindan kirillga, kirilldan lotinga yoki yangi o‘zbek alifbosiga o‘giring. Formulalar, sonlar va ko‘rinish saqlanadi.">
+<meta property="og:url" content="https://jozilovdiyor880-ui.github.io/uzbek-nlp-tools/excel/">
+<meta property="og:image" content="https://jozilovdiyor880-ui.github.io/uzbek-nlp-tools/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&family=Unbounded:wght@600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+<canvas id="cloth" aria-hidden="true"></canvas>
+<div class="in">
+<nav aria-label="Sayt sahifalari"><a href="../">Özbekça tarjimon</a><a href="../eski-shrift/">Eski shrift</a><a href="../excel/" aria-current="page">Excel</a></nav>
+<h1>Excel faylni kirillga o‘girish</h1>
+<p>Jadvaldagi matn lotindan kirillga, kirilldan lotinga yoki yangi alifboga o‘tadi. Sonlar va formulalar joyida qoladi.</p>
+</div>
+</header>
+<main>
+<div class="in" id="tool">
+<div class="card pad">
+<div class="pair">
+<div class="scroll"><table>
+<caption>Oldin</caption>
+<tr><th scope="col">Mahsulot</th><th scope="col">Shahar</th><th scope="col">Soni</th><th scope="col">Holati</th></tr>
+<tr><td>Choy</td><td>Toshkent</td><td class=num>12</td><td>Yetkazildi</td></tr>
+<tr><td>Guruch</td><td>G‘ijduvon</td><td class=num>8</td><td>Kutilmoqda</td></tr>
+</table></div>
+<div class="scroll"><table>
+<caption>Keyin</caption>
+<tr><th scope="col">Маҳсулот</th><th scope="col">Шаҳар</th><th scope="col">Сони</th><th scope="col">Ҳолати</th></tr>
+<tr><td>Чой</td><td>Тошкент</td><td class=num>12</td><td>Етказилди</td></tr>
+<tr><td>Гуруч</td><td>Ғиждувон</td><td class=num>8</td><td>Кутилмоқда</td></tr>
+</table></div>
+</div>
+<p style="margin:24px 0 0"><a class="go" href="../?to=cyrillic&amp;tab=files">Excel faylni tanlash</a></p>
+</div>
+<p class="note">Fayl brauzeringizning o‘zida o‘giriladi va hech qayerga yuborilmaydi.</p>
+</div>
+<div class="in"><div class="sec guide">
+<h2>Qanday o‘giriladi</h2>
+<ol>
+<li>Tarjimonning <b>Hujjat</b> bo‘limida <b>.xlsx</b> faylni tanlang.</li>
+<li><b>Кирилл</b>, <b>Yangi alifbo</b> yoki <b>Amaldagi lotin</b> ni belgilang.</li>
+<li>O‘girish tugmasini bosing. Yangi fayl yuklanadi, asl faylingiz o‘zgarmaydi.</li>
+</ol>
+<h2>Formulalar buzilmaydi</h2>
+<p>Katakdagi so‘z o‘zgarsa-yu, formuladagisi eskicha qolsa, hisob noto‘g‘ri chiqadi. Shuning uchun ikkalasi birga o‘giriladi:</p>
+<div class="scroll"><table>
+<tr><th scope="col">Oldin</th><th scope="col">Keyin</th></tr>
+<tr><td><code>=COUNTIF(D2:D3,"Yetkazildi")</code></td><td><code>=COUNTIF(D2:D3,"Етказилди")</code></td></tr>
+<tr><td><code>=IF(C2&gt;10,"Ko‘p","Kam")</code></td><td><code>=IF(C2&gt;10,"Кўп","Кам")</code></td></tr>
+<tr><td><code>=SUM(C2:C3)</code></td><td><code>=SUM(C2:C3)</code></td></tr>
+</table></div>
+<p style="margin-top:14px">Ochiladigan ro‘yxatlar, izohlar va diagrammadagi yozuvlar ham o‘giriladi.</p>
+<h2>Nimani tekshirish kerak</h2>
+<p><b>Varaq nomlari</b> o‘zgarmaydi. Kerak bo‘lsa, ularni Excel’da qo‘lda almashtiring.</p>
+<p><b>Inglizcha so‘z va qisqartmalar</b> ham kirillga o‘tadi, masalan <code>USD</code> o‘rniga <code>УСД</code> chiqadi. Kod, model va valyuta ustunlarini ko‘zdan kechiring. Havola va e-pochta manzillari o‘zgarmaydi.</p>
+<p><b>Pivot jadval</b> bo‘lsa, uni Excel’da yangilab, maydonlarini tekshiring.</p>
+<h2>Fayl ochilmasa</h2>
+<p>Eski <b>.xls</b> faylni Excel’da oching va «Boshqa nom bilan saqlash» orqali <b>.xlsx</b> qilib saqlang. Makrosli <b>.xlsm</b> va parol qo‘yilgan fayllar ochilmaydi. Eng katta hajm 50 MB.</p>
+<p class="links"><a href="../eski-shrift/">Eski shriftdagi matnni tiklash</a></p>
+</div></div>
+</main>
+<footer><div class="in">
+<p><a href="../">Matn va fayl o‘girish</a></p>
+<p>Ochiq kodli loyiha, <a href="https://github.com/jozilovdiyor880-ui/uzbek-nlp-tools">kodi GitHub’da</a></p>
+</div></footer>
+<script src="../adras.js"></script>
+</body>
+</html>

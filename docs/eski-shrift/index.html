@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Eski shriftdagi o‘zbekcha matnni kirillga tiklash</title>
+<meta name="description" content="«Øàõìàò» kabi tushunarsiz belgilar chiqqan eski o‘zbekcha kitob yoki hujjatni oddiy kirillga, lotinga yoki yangi alifboga bepul o‘giring.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://jozilovdiyor880-ui.github.io/uzbek-nlp-tools/eski-shrift/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Özbekça tarjimon">
+<meta property="og:title" content="Eski shriftdagi o‘zbekcha matnni kirillga tiklash">
+<meta property="og:description" content="«Øàõìàò» kabi tushunarsiz belgilar chiqqan eski o‘zbekcha kitob yoki hujjatni oddiy kirillga, lotinga yoki yangi alifboga bepul o‘giring.">
+<meta property="og:url" content="https://jozilovdiyor880-ui.github.io/uzbek-nlp-tools/eski-shrift/">
+<meta property="og:image" content="https://jozilovdiyor880-ui.github.io/uzbek-nlp-tools/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&family=Unbounded:wght@600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+<canvas id="cloth" aria-hidden="true"></canvas>
+<div class="in">
+<nav aria-label="Sayt sahifalari"><a href="../">Özbekça tarjimon</a><a href="../eski-shrift/" aria-current="page">Eski shrift</a><a href="../excel/">Excel</a></nav>
+<h1>Eski shriftdagi matnni tiklash</h1>
+<p>Kitob yoki hujjatda «Øàõìàò» kabi belgilar chiqsa, matn yo‘qolmagan. Uni shu yerda o‘qiladigan holga keltiring.</p>
+</div>
+</header>
+<main>
+<div class="in" id="tool">
+<div class="card">
+<div class="panels">
+<div class="side">
+<label for="old">Tushunarsiz matn</label>
+<textarea id="old" spellcheck="false" placeholder="Belgilarni shu yerga joylang">Øàõìàò íîâåëëàñè. Íüþ-Éîðêäàí Áóýíîñ-Àéðåñãà é´ë îëà¸òãàí êåìà.</textarea>
+<div class="row"><button id="wipe" type="button">Tozalash</button></div>
+</div>
+<div class="side">
+<label for="restored">Oddiy kirill</label>
+<textarea id="restored" readonly spellcheck="false"></textarea>
+<div class="row"><button id="take" class="main" type="button">Nusxa olish</button><small id="note" role="status"></small></div>
+</div>
+</div>
+</div>
+<p class="note">Matn brauzeringizning o‘zida tiklanadi va hech qayerga yuborilmaydi.</p>
+</div>
+<div class="in"><div class="sec guide">
+<h2>Butun kitob yoki faylni tiklash</h2>
+<ol>
+<li>Asl faylni toping: PDF, Word, Excel yoki PowerPoint. Oldin xato o‘girilgan nusxasi to‘g‘ri kelmaydi.</li>
+<li>Tarjimonning <b>Hujjat</b> bo‘limida faylni tanlang.</li>
+<li>Kirill, amaldagi lotin yoki yangi alifboni tanlab, o‘giring.</li>
+<li>Yashil xabarda «Eski shriftdagi matn oddiy kirillga tiklandi» degan yozuv chiqishini tekshiring.</li>
+</ol>
+<p><a class="go" href="../?to=cyrillic&amp;tab=files">Faylni tanlash</a></p>
+<h2>Nega bunday bo‘ladi</h2>
+<p>Hozirgi kompyuterlarda har bir harfning o‘z kodi bor. 1990–2000-yillarda esa ko‘p o‘zbekcha matnlar maxsus shriftlarda terilgan: faylda <b>Ø</b> belgisi turadi, shrift esa uni <b>Ш</b> qilib chizadi. O‘sha shrift bo‘lmasa, belgining o‘zi ko‘rinadi.</p>
+<p>O‘zbek harflari uchun alohida joy yo‘q edi, shuning uchun ular boshqa belgilar o‘rniga qo‘yilgan:</p>
+<div class="scroll"><table>
+<caption>Faylda turgan belgi va asl harf</caption>
+<tr><th scope="row">Faylda</th><td>²</td><td>³</td><td>´</td><td>µ</td><td>¸</td><td>Ø</td><td>à</td><td>ñ</td></tr>
+<tr><th scope="row">Asli</th><td>ғ</td><td>қ</td><td>ў</td><td>ҳ</td><td>ё</td><td>Ш</td><td>а</td><td>с</td></tr>
+</table></div>
+<h2>Natijada nimani tekshirish kerak</h2>
+<p>Eski shriftlar bir nechta bo‘lgan va ularda harflar joyi farq qilishi mumkin. Ayniqsa <b>Ў, Қ, Ғ, Ҳ</b> harflari bor so‘zlarni ko‘zdan kechiring. PDF’da rasm va joylashuv ko‘chmaydi, faqat matn Word faylga olinadi.</p>
+<p>Sahifa skanerlangan rasm bo‘lsa, undagi matnni bu usul bilan olib bo‘lmaydi. Buning uchun avval rasmdan matn taniydigan (OCR) dastur kerak.</p>
+<p class="links"><a href="../excel/">Excel faylni kirillga o‘girish</a></p>
+</div></div>
+</main>
+<footer><div class="in">
+<p><a href="../">Matn va fayl o‘girish</a></p>
+<p>Ochiq kodli loyiha, <a href="https://github.com/jozilovdiyor880-ui/uzbek-nlp-tools">kodi GitHub’da</a></p>
+</div></footer>
+<script src="../adras.js"></script>
+<script src="../encoding.js"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const show = () => {
+    const text = $("old").value;
+    const restore = UzbekEncoding.detect(text);
+    $("restored").value = restore ? restore(text) : "";
+    $("note").textContent = !text.trim() || restore ? "" : "Bu matnda eski shrift belgilari topilmadi";
+  };
+  $("old").addEventListener("input", show);
+  $("wipe").addEventListener("click", () => { $("old").value = ""; show(); $("old").focus(); });
+  $("take").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText($("restored").value);
+      $("note").textContent = "Nusxa olindi";
+    } catch {
+      $("restored").select();
+      $("note").textContent = "Matn belgilandi, endi nusxalang";
+    }
+  });
+  show();
+}
+</script>
+</body>
+</html>
